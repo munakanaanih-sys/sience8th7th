@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ورقة عمل الحركة والسرعة – السابع ه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly lab workbook – calm, clear, encouraging, for 12–14 year olds
+   IDEA: the science notebook page – numbered tasks, stamped grade at the end
+   PICTURE: live labs (SVG simulations) are the pictures; each topic its own drawing
+   COLOUR and TYPE: white paper, one committed topic colour, ink black; Noto Kufi titles, Plex Sans Arabic body
+   LAYOUT: one calm column up to 860px, sticky progress strip, labs full card width */
+:root{color-scheme:light dark;--ac:#be123c;--bg:light-dark(#f6f5f1,#121314);--card:light-dark(#fff,#1c1d20);--ink:light-dark(#17181a,#ecebe7);--mut:light-dark(#5d6168,#a3a7ad);--line:light-dark(#dedcd5,#33353a);--soft:light-dark(color-mix(in srgb,var(--ac) 9%,#fff),color-mix(in srgb,var(--ac) 18%,#1c1d20));--ok:light-dark(#15803d,#4ade80);--okbg:light-dark(#e9f7ee,#14301f);--no:light-dark(#c62828,#f87171);--nobg:light-dark(#fdecec,#3a1717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif;line-height:1.25;margin:0;text-wrap:balance}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(4vw,14px)}
+header.top{background:var(--ac);color:#fff;padding:26px 0 24px}
+header.top .k{opacity:.9;font-size:15px;font-weight:600}
+header.top h1{font-size:clamp(28px,5vw,44px);margin:6px 0 8px}
+header.top p{margin:0;max-width:62ch;opacity:.95}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.meta span{background:rgba(255,255,255,.18);border-radius:99px;padding:3px 12px;font-size:14px}
+.gate{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px auto 0;position:relative;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.gate label{font-weight:600;display:block;margin-bottom:6px}
+.gate .row{display:flex;gap:10px;flex-wrap:wrap}
+input[type=text]{font:inherit;font-size:17px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);flex:1 1 220px;min-height:46px}
+input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 60%,transparent);outline-offset:2px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 20px;min-height:46px;background:var(--ac);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--ac);border:1.5px solid var(--ac)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.hint{color:var(--mut);font-size:14px;margin:8px 0 0}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding-block:9px;font-size:14px}
+.prog{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s}
+.bar b{white-space:nowrap}
+.sec{margin:34px 0 10px}
+.sec h2{font-size:clamp(22px,3.4vw,28px)}
+.sec h2 small{display:inline-block;font-size:14px;font-weight:600;background:var(--soft);color:var(--ac);border-radius:99px;padding:2px 12px;margin-inline-start:8px;vertical-align:middle;font-family:"IBM Plex Sans Arabic",sans-serif}
+.sec p{color:var(--mut);margin:4px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0}
+.q.locked .opt,.q.locked button.seg,.q.locked select{pointer-events:none}
+.qh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.num{background:var(--ac);color:#fff;font-weight:700;border-radius:9px;min-width:34px;height:34px;display:grid;place-items:center;font-size:15px}
+.chip{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:1px 10px;color:var(--mut)}
+.lv{display:inline-flex;gap:3px}.lv i{width:8px;height:8px;border-radius:50%;background:var(--line)}.lv i.on{background:var(--ac)}
+.qt{font-weight:500;margin:0 0 12px}
+.f{direction:ltr;unicode-bidi:isolate;font-family:"IBM Plex Sans Arabic",sans-serif;white-space:nowrap;font-weight:600}
+.fig{margin:6px 0 14px;display:flex;justify-content:center}
+.fig svg{max-width:100%;height:auto;direction:ltr}.stage svg{direction:ltr}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:9px}
+.opt{font:inherit;text-align:start;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:10px 14px;min-height:48px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.opt:hover{border-color:var(--ac)}
+.opt .L{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700}
+.opt.sel{border-color:var(--ac);background:var(--soft)}.opt.sel .L{background:var(--ac);color:#fff;border-color:var(--ac)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--no);background:var(--nobg)}
+table.m{width:100%;border-collapse:collapse}
+table.m td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+select{font:inherit;font-size:16px;padding:8px 10px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+select.right,.srow.right{border-color:var(--ok);background:var(--okbg)}select.wrong,.srow.wrong{border-color:var(--no);background:var(--nobg)}
+.srow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1.5px solid var(--line);border-radius:11px;margin-bottom:7px}
+.segs{display:flex;gap:6px;flex-wrap:wrap}
+button.seg{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:5px 14px;min-height:40px;cursor:pointer}
+button.seg.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.pool,.seq{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:8px;border-radius:11px}
+.pool{background:var(--bg)}.seq{border:1.5px dashed var(--line);margin-top:8px}
+.pool .seg[disabled]{opacity:.3}
+.seq .seg{background:var(--soft);border-color:var(--ac)}
+.seq em{color:var(--mut);font-style:normal;font-size:14px;align-self:center}
+.act{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.fb{margin-top:12px;border-radius:11px;padding:10px 14px;display:none}
+.fb.show{display:block}.fb.ok{background:var(--okbg);border:1px solid var(--ok)}.fb.no{background:var(--nobg);border:1px solid var(--no)}
+.fb b{display:block}
+.lab{border:2px solid var(--ac);background:linear-gradient(var(--soft),var(--card) 140px)}
+.lab .tag{display:inline-block;background:var(--ac);color:#fff;border-radius:8px;padding:2px 10px;font-size:13px;font-weight:700;margin-bottom:6px}
+.lab h3{font-size:21px;margin-bottom:4px}
+.lab .desc{color:var(--mut);margin:0 0 12px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:12px}
+.ctl label{font-size:15px;font-weight:600;display:block}
+.ctl output{font-weight:700;color:var(--ac)}
+input[type=range]{direction:ltr;width:100%;accent-color:var(--ac);height:32px}
+.readout{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.readout div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:15px}
+.readout b{color:var(--ac)}
+.end{margin:36px 0 60px}
+.school{background:#fff;color:#1b2a4a;border-bottom:3px solid var(--ac)}
+.school .wrap{display:flex;align-items:center;gap:14px;padding-block:10px}
+.school img{width:64px;height:auto;flex:none}
+.school b{font-family:"Noto Kufi Arabic",sans-serif;font-size:clamp(16px,2.6vw,20px);display:block;line-height:1.3}
+.school span{font-size:14px;color:#4b5563}
+.letter{border-inline-start:5px solid var(--ac);margin-top:22px}
+.letter h2{font-size:21px;margin-bottom:6px}
+.letter p{margin:0 0 8px}
+.letter .sig{font-weight:700;color:var(--ac);margin:0}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--soft);border-radius:10px;padding:6px 12px;font-size:15px}
+.steps li::before{content:counter(s) ". ";font-weight:700;color:var(--ac)}
+.evc{border:2px solid var(--ac);border-radius:18px;overflow:hidden;background:var(--card)}
+.evh{display:flex;align-items:center;gap:12px;background:#fff;color:#1b2a4a;padding:10px 16px;border-bottom:3px solid var(--ac)}
+.evh img{width:54px}.evh b{font-family:"Noto Kufi Arabic",sans-serif;font-size:18px;display:block}.evh span{font-size:13px;color:#4b5563}
+.evh .ttl{margin-inline-start:auto;background:var(--ac);color:#fff;border-radius:10px;padding:4px 12px;font-weight:700;font-size:15px}
+.evb{padding:18px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px;margin-bottom:16px}
+.info div{background:var(--bg);border-radius:10px;padding:6px 12px;font-size:15px}.info small{display:block;color:var(--mut);font-size:13px}
+table.ev{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+table.ev th,table.ev td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:middle}
+table.ev th{color:var(--mut);font-weight:600;font-size:14px}
+table.ev .bar2{height:10px;background:var(--line);border-radius:99px;overflow:hidden;min-width:70px}.ev .bar2 s{display:block;height:100%;background:var(--ac)}
+.note{background:var(--soft);border-radius:12px;padding:10px 14px;margin:12px 0}
+.signrow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-top:14px;font-size:14px;color:var(--mut)}
+.signrow b{font-family:"Noto Kufi Arabic",sans-serif;color:var(--ink);font-size:17px}
+.res{display:none}.res.show{display:block}
+.stamp{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ac) calc(var(--p)*1%),var(--line) 0);flex:none}
+.ring div{width:118px;height:118px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring b{font-size:44px;font-family:"Noto Kufi Arabic",sans-serif}
+.sk{margin:16px 0}.sk div{display:grid;grid-template-columns:6.5em 1fr 3.2em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.sk i{height:12px;background:var(--line);border-radius:99px;overflow:hidden}.sk i s{display:block;height:100%;background:var(--ac)}
+.miss a{color:var(--ac);font-weight:700;margin-inline-end:8px;unicode-bidi:isolate;display:inline-block}
+.dlg{border:1.5px solid var(--no);background:var(--nobg);border-radius:12px;padding:12px 14px;margin-top:12px;display:none}.dlg.show{display:block}
+.hid{display:none!important}
+.lockmsg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:6;width:min(560px,calc(100% - 24px));background:var(--card);border:2px solid var(--ac);border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 8px 28px rgba(0,0,0,.12);font-weight:600}
+.blur{filter:blur(3px);pointer-events:none;user-select:none;opacity:.6}
+@media(max-width:600px){.evh span:not(.ttl){display:none}.evh .ttl{white-space:nowrap}table.ev .cnt{display:none}.school img{width:52px}body{font-size:16px}.card{padding:14px}.ring{width:120px;height:120px}.ring div{width:94px;height:94px}.ring b{font-size:34px}}
+@keyframes flowF{to{stroke-dashoffset:-32}}@keyframes flowR{to{stroke-dashoffset:32}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="school"><div class="wrap"><img src="data:image/jpeg;base64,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" alt="شعار مدرسة البخاري الشاملة – عرابة"><div><b>مدرسة البخاري الشاملة – عرابة</b><span>علوم وتكنولوجيا · المعلّمة منى مصطفى</span></div></div></div>
+<header class="top"><div class="wrap">
+<div class="k">ورقة عمل تفاعلية · علوم وتكنولوجيا</div>
+<h1>الحركة بخط مستقيم والسرعة</h1>
+<p>الموقع والمسار والإزاحة، متابعة حركة جسم بخط مستقيم بالجدول ومسار النقاط، حساب السرعة من جدول وقانون حساب الموقع.</p>
+<div class="meta"><span>الصف السابع ه</span><span id="mCount"></span><span>تدرّج: معرفة ← فهم ← تطبيق ← تحدٍّ</span></div>
+</div></header>
+
+<div class="wrap">
+<div class="card letter"><h2>رسالة من معلّمتكم</h2><p>طلابي الأعزّاء في الصف السابع ه،</p><p>في هذه الورقة نراجع <b>الحركة بخط مستقيم</b>: الموقع والمسار والإزاحة، ومتابعة حركة جسم بالجدول ومسار النقاط، ثم نحسب السرعة من الجدول ونستعمل قانون الموقع. في المختبر ستتحكّمون بجسم متحرّك وترون جدوله يُبنى أمامكم.</p><p>تذكّروا: «النهاية − البداية» في البسط والمقام. اقرأوا الشرح بعد كل سؤال، وفي النهاية تحصلون على بطاقة تقييم بعلامتكم تصلني إلى ملف العلامات. بالتوفيق!</p>
+<ul class="steps"><li>اختر اسمك</li><li>جرّب المختبرات</li><li>أجب وتحقّق</li><li>اقرأ الشرح</li><li>احصل على بطاقة التقييم وأرسلها</li></ul>
+<p class="sig">المعلّمة منى مصطفى</p></div>
+<div class="gate card" id="gate">
+<label for="nm">اكتب اسمك الكامل (الاسم الأول واسم العائلة) لتبدأ:</label>
+<div class="row"><input type="text" id="nm" autocomplete="name" placeholder="مثلاً: ليان أحمد"><button class="btn" id="go" disabled>ابدأ الورقة</button></div>
+<p class="hint">لكل سؤال محاولة واحدة: اختر إجابتك ثم اضغط «تحقّق». بعد التحقّق ترى الإجابة الصحيحة وشرحها لتتعلّم منها. في النهاية تحصل على علامتك وترسلها للمعلّمة.</p>
+</div>
+</div>
+
+<div class="bar"><div class="wrap"><span id="who">—</span><div class="prog"><i id="pg"></i></div><b id="pgt">0 / 0</b></div></div>
+
+<div class="wrap"><div class="lockmsg" id="lockMsg"><span>🔒 الأسئلة مقفلة حتى تختار اسمك وتضغط «ابدأ الورقة».</span><button class="btn" id="toGate">إلى اختيار الاسم ↑</button></div></div>
+<main class="wrap blur" id="main"></main>
+
+<div class="wrap end blur" id="endbox">
+<div class="card">
+<h2 style="font-size:24px">إنهاء الورقة</h2>
+<p class="hint" id="leftTxt"></p>
+<div class="act"><button class="btn" id="fin">أنهِ واحسب علامتي</button></div>
+<div class="dlg" id="dlg"><b>انتبه:</b> <span id="dlgT"></span>
+<div class="act"><button class="btn" id="finYes">نعم، أنهِ الآن</button><button class="btn ghost" id="finNo">أرجع وأكمل</button></div></div>
+</div>
+<div class="res" id="res" style="margin-top:14px"></div>
+</div>
+
+<script>
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbz6zu9wyQ0PHarRsZYKXvzBys-zQyEOY7KtIeIBfYANz8cpe-uAEEaKlNFByoAxneVEUA/exec";
+const SECRET = "sci0d820254";
+</script>
+<script>
+/* ===== shared motion helpers & labs (grade 7) ===== */
+const MC = '#ac2d6b';
+/* number line figure: pts [{x, l}] */
+function nl(min, max, pts, o = {}) {
+  const W = 620, L = 30, R = W - 30, sx = x => L + (x - min) / (max - min) * (R - L), y = 70;
+  let s = `<path d="M${L - 10} ${y}H${R + 12}" stroke="currentColor" stroke-width="2"/><path d="M${R + 12} ${y}l-10 -6v12z" fill="currentColor"/><text x="${R + 4}" y="${y + 40}" font-size="13" fill="currentColor">x [m]</text>`;
+  for (let x = min; x <= max; x++) s += `<path d="M${sx(x)} ${y - 5}V${y + 5}" stroke="currentColor" stroke-width="${x === 0 ? 2.5 : 1.2}"/>` + ((max - min <= 20 || x % 2 === 0) ? `<text x="${sx(x)}" y="${y + 22}" font-size="12" text-anchor="middle" fill="currentColor" direction="ltr">${x}</text>` : '');
+  s += `<path d="M${sx(0)} ${y - 6}V${y - 40}" stroke="currentColor" stroke-width="2"/><path d="M${sx(0)} ${y - 40}h16l-5 6 5 6h-16z" fill="#2a9d8f"/>`;
+  pts.forEach(p => { s += `<circle cx="${sx(p.x)}" cy="${y}" r="8" fill="${MC}"/><text x="${sx(p.x)}" y="${y - 16}" font-size="16" font-weight="700" text-anchor="middle" fill="currentColor">${p.l}</text>`; });
+  return `<svg viewBox="0 0 ${W} 110" width="${W}" role="img">${s}</svg>`;
+}
+/* dot trail figure: positions in m */
+function dotsFig(xs, label) {
+  const W = 620, sc = (W - 80) / Math.max(...xs);
+  return `<svg viewBox="0 0 ${W} 70" width="${W}" role="img"><path d="M20 40H${W - 20}" stroke="currentColor" stroke-opacity=".25" stroke-width="16" stroke-linecap="round"/>${xs.map(x => `<ellipse cx="${30 + x * sc}" cy="40" rx="6" ry="4" fill="#3d3a35"/>`).join('')}${label ? `<text x="${W / 2}" y="16" font-size="13" text-anchor="middle" fill="currentColor">${label}</text>` : ''}<text x="${W - 26}" y="66" font-size="12" fill="currentColor">→</text></svg>`;
+}
+function tbl(ts, xs) { return `<table class="m" style="max-width:560px;text-align:center;direction:ltr"><tr><td><b>t [sec]</b></td>${ts.map(t => `<td>${t}</td>`).join('')}</tr><tr><td><b>x [m]</b></td>${xs.map(x => `<td>${x}</td>`).join('')}</tr></table>`; }
+
+/* ---------- LAB: types of motion ---------- */
+const labTypes = {
+  title: 'المختبر: ستّة مشاهد متحرّكة',
+  desc: 'راقب كل مشهد: هل يدور الجسم حول مركز؟ هل يذهب ويعود حول موضع ثابت؟ أم يتحرّك على خط مستقيم؟',
+  html: (() => {
+    const T = (n, title, body) => `<div style="text-align:center"><svg viewBox="0 0 140 140" style="background:var(--bg);border-radius:12px;max-width:150px">${body}</svg><div style="font-size:14px;font-weight:600">${n}. ${title}</div></div>`;
+    const rot = (dur, from = 0) => `<animateTransform attributeName="transform" type="rotate" from="${from} 70 70" to="${from + 360} 70 70" dur="${dur}s" repeatCount="indefinite"/>`;
+    return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:12px">
+    ${T(1, 'دولاب الملاهي', `<circle cx="70" cy="70" r="48" fill="none" stroke="currentColor" stroke-width="3"/><g>${[0, 60, 120, 180, 240, 300].map(a => `<g transform="rotate(${a} 70 70)"><path d="M70 70V22" stroke="currentColor"/><rect x="62" y="14" width="16" height="12" rx="3" fill="${MC}"/></g>`).join('')}${rot(6)}</g><path d="M70 70L45 132M70 70L95 132" stroke="currentColor" stroke-width="3"/>`)}
+    ${T(2, 'أرجوحة', `<path d="M20 12H120" stroke="currentColor" stroke-width="4"/><g><path d="M60 12L60 100M80 12L80 100" stroke="currentColor" stroke-width="2"/><rect x="52" y="98" width="36" height="8" rx="2" fill="${MC}"/><animateTransform attributeName="transform" type="rotate" values="-30 70 12;30 70 12;-30 70 12" dur="2.4s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></g>`)}
+    ${T(3, 'تفاحة تسقط', `<path d="M20 30q50 -30 100 0" fill="#2a9d8f" opacity=".6"/><path d="M10 132H130" stroke="currentColor" stroke-width="3"/><g><circle cx="70" cy="34" r="10" fill="#d62828"/><animateTransform attributeName="transform" type="translate" values="0 0;0 86;0 86" keyTimes="0;.6;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines=".5 0 1 1;0 0 1 1"/></g>`)}
+    ${T(4, 'ثقل معلّق بنابض', `<path d="M30 10H110" stroke="currentColor" stroke-width="4"/><g><path d="M70 10v6l-12 5 24 6 -24 6 24 6 -24 6 24 6 -12 5v6" fill="none" stroke="currentColor" stroke-width="2"><animateTransform attributeName="transform" type="scale" values="1 1;1 1.5;1 1" dur="1.6s" repeatCount="indefinite"/></path></g><rect x="56" y="62" width="28" height="22" rx="3" fill="${MC}"><animateTransform attributeName="transform" type="translate" values="0 0;0 33;0 0" dur="1.6s" repeatCount="indefinite"/></rect>`)}
+    ${T(5, 'عقرب الساعة', `<circle cx="70" cy="70" r="52" fill="none" stroke="currentColor" stroke-width="3"/>${Array.from({length: 12}, (_, i) => `<path d="M70 22V28" stroke="currentColor" stroke-width="2" transform="rotate(${i * 30} 70 70)"/>`).join('')}<path d="M70 70V30" stroke="${MC}" stroke-width="4" stroke-linecap="round">${rot(5)}</path><circle cx="70" cy="70" r="4" fill="currentColor"/>`)}
+    ${T(6, 'مصعد', `<rect x="45" y="8" width="50" height="126" fill="none" stroke="currentColor" stroke-width="2"/><rect x="50" y="100" width="40" height="30" rx="3" fill="${MC}"><animateTransform attributeName="transform" type="translate" values="0 0;0 -88;0 -88;0 0" keyTimes="0;.45;.55;1" dur="4s" repeatCount="indefinite"/></rect>`)}
+    </div>`;
+  })()
+};
+
+/* ---------- LAB: number line, path & displacement ---------- */
+const NL = {pts: [-2], cur: -2};
+const nlS = () => { let S = 0; for (let i = 1; i < NL.pts.length; i++) S += Math.abs(NL.pts[i] - NL.pts[i - 1]); return {S, dx: NL.pts[NL.pts.length - 1] - NL.pts[0]}; };
+const labNL = {
+  title: 'المختبر: نقطة الإسناد، المسار والإزاحة',
+  desc: 'الراية هي نقطة الإسناد (x = 0). اختر موقعاً بالمنزلق ثم اضغط «ابدأ من هنا»، وبعدها أضف مراحل للحركة. المسار يُرسم بخطوط متقطّعة، والإزاحة بسهم متّصل.',
+  html: `<div class="stage"><svg viewBox="0 0 640 230" id="nlS"></svg></div>
+  <div class="ctl"><div><label for="nlR">الموقع المختار: <output id="nlO" class="f"></output> m</label><input type="range" id="nlR" min="-10" max="10" step="1" value="-2"></div>
+  <div><label>الحركة</label><div class="segs"><button class="btn ghost" id="nlStart">ابدأ من هنا</button><button class="btn" id="nlAdd">أضف مرحلة: تحرّك إلى هنا</button></div></div></div>
+  <div class="readout" id="nlRo"></div>`,
+  init(root) {
+    const $ = s => root.querySelector(s);
+    const sx = x => 40 + (x + 10) * 28, Y = 150;
+    const draw = () => {
+      let s = `<path d="M24 ${Y}H624" stroke="currentColor" stroke-width="2"/><path d="M626 ${Y}l-10 -6v12z" fill="currentColor"/>`;
+      for (let x = -10; x <= 10; x++) s += `<path d="M${sx(x)} ${Y - 5}V${Y + 5}" stroke="currentColor"/><text x="${sx(x)}" y="${Y + 22}" font-size="12" text-anchor="middle" fill="currentColor" direction="ltr">${x}</text>`;
+      s += `<path d="M${sx(0)} ${Y}V${Y - 44}" stroke="currentColor" stroke-width="2"/><path d="M${sx(0)} ${Y - 44}h18l-6 7 6 7h-18z" fill="#2a9d8f"/>`;
+      NL.pts.slice(1).forEach((p, i) => { const a = NL.pts[i], yy = 24 + i * 16, d = p > a ? 1 : -1; if (p === a) return; s += `<path d="M${sx(a)} ${yy}H${sx(p) - d * 8}" stroke="${MC}" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M${sx(p)} ${yy}l${-d * 10} -6v12z" fill="${MC}"/>`; });
+      const {S, dx} = nlS(), a = NL.pts[0], b = NL.pts[NL.pts.length - 1];
+      if (NL.pts.length > 1 && dx) s += `<path d="M${sx(a)} ${Y + 44}H${sx(b) - Math.sign(dx) * 9}" stroke="#2f6fde" stroke-width="4"/><path d="M${sx(b)} ${Y + 44}l${-Math.sign(dx) * 12} -7v14z" fill="#2f6fde"/>`;
+      NL.pts.forEach((p, i) => { s += `<circle cx="${sx(p)}" cy="${Y}" r="${i === NL.pts.length - 1 ? 10 : 6}" fill="${i ? MC : '#2f6fde'}"/>`; });
+      s += `<circle cx="${sx(NL.cur)}" cy="${Y}" r="13" fill="none" stroke="currentColor" stroke-dasharray="3 3"/>`;
+      $('#nlS').innerHTML = s; $('#nlO').textContent = NL.cur;
+      $('#nlRo').innerHTML = `<div>المواقع: <span class="f">${NL.pts.map((p, i) => `x${'₁₂₃₄₅₆₇'[i]} = ${p}`).join(' , ')}</span></div><div>المسار: <b class="f">S = ${S} m</b></div><div>الإزاحة: <b class="f">Δx = ${b} − (${a}) = ${dx > 0 ? '+' : ''}${dx} m</b></div>`;
+      $('#nlAdd').disabled = NL.pts.length >= 6 || NL.cur === b;
+    };
+    $('#nlR').oninput = e => { NL.cur = +e.target.value; draw(); };
+    $('#nlStart').onclick = () => { NL.pts = [NL.cur]; draw(); };
+    $('#nlAdd').onclick = () => { NL.pts.push(NL.cur); draw(); };
+    draw();
+  }
+};
+
+/* ---------- LAB: oil drops (dot trail) ---------- */
+const DT = {k: 0};
+const DTYPES = [{n: 'سرعة ثابتة', x: [0, 5, 10, 15, 20, 25]}, {n: 'سرعة متزايدة', x: [0, 1, 4, 9, 16, 25]}, {n: 'سرعة تقلّ', x: [0, 9, 16, 21, 24, 25]}];
+const labDots = {
+  title: 'المختبر: بقع الزيت على الشارع',
+  desc: 'سيارة يتسرّب منها الزيت نقطةً كل ثانية. اختر نوع الحركة واضغط «شغّل»، ثم راقب البُعد بين البقع والجدول.',
+  html: `<div class="stage"><svg viewBox="0 0 640 120" id="dtS"></svg></div>
+  <div class="ctl"><div><label>نوع الحركة</label><div class="segs" id="dtK">${DTYPES.map((d, i) => `<button class="seg${i ? '' : ' on'}" data-k="${i}">${d.n}</button>`).join('')}</div></div><div><label>&nbsp;</label><button class="btn" id="dtGo">شغّل ▶</button></div></div>
+  <div style="overflow-x:auto;margin-top:10px" id="dtT"></div>`,
+  init(root) {
+    const $ = s => root.querySelector(s); let timer = null;
+    const sx = x => 40 + x * 21.6;
+    const car = x => `<g transform="translate(${sx(x)} 46)"><rect x="-30" y="-16" width="44" height="18" rx="6" fill="${MC}"/><rect x="-22" y="-28" width="26" height="14" rx="4" fill="${MC}"/><circle cx="-20" cy="4" r="7" fill="#222"/><circle cx="4" cy="4" r="7" fill="#222"/></g>`;
+    const draw = (n, cx) => {
+      const xs = DTYPES[DT.k].x.slice(0, n);
+      $('#dtS').innerHTML = `<rect x="10" y="40" width="620" height="44" rx="6" fill="currentColor" opacity=".08"/>${xs.map(x => `<ellipse cx="${sx(x)}" cy="72" rx="7" ry="4.5" fill="#3d3a35"/>`).join('')}${car(cx === undefined ? (xs.length ? xs[xs.length - 1] : 0) : cx)}`;
+      const d = xs.slice(1).map((x, i) => x - xs[i]);
+      $('#dtT').innerHTML = tbl(xs.map((_, i) => i), xs) + (d.length ? `<p class="hint">المسافة في كل ثانية: <span class="f">${d.join(' , ')} m</span></p>` : '');
+    };
+    root.querySelectorAll('#dtK .seg').forEach(b => b.onclick = () => { clearInterval(timer); root.querySelectorAll('#dtK .seg').forEach(x => x.classList.remove('on')); b.classList.add('on'); DT.k = +b.dataset.k; draw(1); });
+    $('#dtGo').onclick = () => { clearInterval(timer); let n = 1; draw(1); timer = setInterval(() => { n++; draw(n); if (n >= 6) clearInterval(timer); }, 650); };
+    draw(1);
+  }
+};
+
+/* ===== الصف السابع ه – الحركة بخط مستقيم وحساب السرعة ===== */
+const TR = {x0: -10, v: 4};
+const labTrack = {
+  title: 'المختبر: متابعة حركة جسم بسرعة ثابتة',
+  desc: 'اختر الموقع الابتدائي x₀ والسرعة v، ثم اضغط «شغّل». الجسم يتحرّك 6 ثوانٍ، ونسجّل موقعه كل ثانية في الجدول ونرسم نقطة. القانون: x = x₀ + v · t',
+  html: `<div class="stage"><svg viewBox="0 0 640 150" id="trS"></svg></div>
+  <div class="ctl"><div><label for="x0R">الموقع الابتدائي <span class="f">x₀ = <output id="x0O"></output> m</span></label><input type="range" id="x0R" min="-20" max="20" step="2" value="-10"></div>
+  <div><label for="vR">السرعة <span class="f">v = <output id="vO"></output> m/sec</span></label><input type="range" id="vR" min="-6" max="6" step="1" value="4"></div>
+  <div><label>&nbsp;</label><button class="btn" id="trGo">شغّل ▶</button></div></div>
+  <div style="overflow-x:auto;margin-top:10px" id="trT"></div><div class="readout" id="trRo"></div>`,
+  init(root) {
+    const $ = s => root.querySelector(s); let tm = null;
+    const sx = x => 320 + x * 4.8, Y = 96;
+    const draw = (n, tf) => {
+      let s = `<path d="M18 ${Y}H626" stroke="currentColor" stroke-width="2"/><path d="M628 ${Y}l-10 -6v12z" fill="currentColor"/>`;
+      for (let x = -60; x <= 60; x += 10) s += `<path d="M${sx(x)} ${Y - 5}V${Y + 5}" stroke="currentColor"/><text x="${sx(x)}" y="${Y + 22}" font-size="11" text-anchor="middle" fill="currentColor" direction="ltr">${x}</text>`;
+      s += `<path d="M${sx(0)} ${Y}V${Y - 42}" stroke="currentColor" stroke-width="2"/><path d="M${sx(0)} ${Y - 42}h16l-5 6 5 6h-16z" fill="#2a9d8f"/>`;
+      const xs = []; for (let t = 0; t < n; t++) xs.push(TR.x0 + TR.v * t);
+      xs.forEach((x, t) => { s += `<circle cx="${sx(x)}" cy="${Y}" r="5" fill="${MC}"/><text x="${sx(x)}" y="${Y + 40}" font-size="11" text-anchor="middle" fill="${MC}">${t}s</text>`; });
+      const cx = TR.x0 + TR.v * (tf === undefined ? Math.max(0, n - 1) : tf), d = TR.v < 0 ? -1 : 1;
+      s += `<g transform="translate(${sx(cx)} ${Y - 14}) scale(${d} 1)"><rect x="-18" y="-14" width="36" height="16" rx="5" fill="${MC}"/><rect x="-10" y="-24" width="20" height="12" rx="4" fill="${MC}"/><circle cx="-10" cy="4" r="6" fill="#222"/><circle cx="10" cy="4" r="6" fill="#222"/>${TR.v ? '<path d="M22 -6h12l-5 -5M34 -6l-5 5" stroke="currentColor" stroke-width="2" fill="none"/>' : ''}</g>`;
+      $('#trS').innerHTML = s; $('#x0O').textContent = TR.x0; $('#vO').textContent = TR.v;
+      $('#trT').innerHTML = tbl([0, 1, 2, 3, 4, 5, 6].slice(0, Math.max(1, n)), xs.length ? xs : [TR.x0]);
+      $('#trRo').innerHTML = `<div class="f">x = ${TR.x0} + (${TR.v}) · t</div><div>الاتّجاه: <b>${TR.v > 0 ? 'موجب (نحو اليمين)' : TR.v < 0 ? 'سالب (نحو اليسار)' : 'الجسم واقف'}</b></div><div>عند <span class="f">t = 6 sec</span>: <b class="f">x = ${TR.x0 + 6 * TR.v} m</b></div>`;
+    };
+    const reset = () => { clearInterval(tm); draw(1); };
+    $('#x0R').oninput = e => { TR.x0 = +e.target.value; reset(); };
+    $('#vR').oninput = e => { TR.v = +e.target.value; reset(); };
+    $('#trGo').onclick = () => { clearInterval(tm); let n = 1, f = 0; draw(1, 0); tm = setInterval(() => { f += 0.1; if (f >= n - 0.001) { n++; } if (n > 7) { clearInterval(tm); draw(7); return; } draw(n, Math.min(f, 6)); }, 60); };
+    draw(1);
+  }
+};
+
+window.WS = {
+  code: '7E', cls: 'السابع ه', topic: 'الحركة بخط مستقيم والسرعة',
+  labs: {nl: labNL, dt: labDots, tr: labTrack},
+  sections: [
+    {title: 'المرحلة الأولى: ماذا أعرف؟', skill: 'معرفة', lvl: 1, sub: 'أنواع الحركة، الموقع، الرموز، والقوانين.', items: [
+      {t: 'sort', q: 'صنّف حركة كل جسم:', bins: ['دائرية', 'اهتزازية', 'بخط مستقيم'], items: [['دولاب الملاهي', 0], ['الأرجوحة', 1], ['تفاحة تسقط من الشجرة', 2], ['عقارب الساعة', 0], ['ثقل معلّق بنابض', 1], ['مصعد', 2]], ex: 'دائرية: دوران حول مركز. اهتزازية: ذهاب وإياب حول موضع ثابت. بخط مستقيم: على خط واحد.'},
+      {t: 'match', q: 'طابق كل مقدار مع رمزه ووحدته:', pairs: [['الموقع', 'x [m]'], ['الزمن', 't [sec]'], ['الإزاحة', 'Δx [m]'], ['المسار', 'S [m]'], ['السرعة', 'v [m/sec]']], ex: 'السرعة بالمتر في الثانية [m/sec].'},
+      {t: 'mc', q: 'ما موقع الجسم C في الرسم؟', fig: nl(-6, 6, [{x: -4, l: 'A'}, {x: 2, l: 'B'}, {x: 5, l: 'C'}]), opts: ['<span class="f">x = 5 m</span>', '<span class="f">x = −5 m</span>', '<span class="f">x = 3 m</span>', '<span class="f">x = 7 m</span>'], a: 0, ex: 'C على بُعد 5 m يمين نقطة الإسناد (الراية)، لذلك موقعه موجب.'},
+      {t: 'mc', q: 'ما تعريف السرعة؟', opts: ['الإزاحة التي يقطعها الجسم في وحدة الزمن', 'المسار الكلّي الذي قطعه الجسم', 'الزمن اللازم لقطع متر واحد', 'موقع الجسم عند t = 0'], a: 0, ex: '<span class="f">v = Δx / Δt</span>، ووحدتها <span class="f">m/sec</span>.'},
+      {t: 'mc', q: 'في قانون الموقع <span class="f">x = x₀ + v · t</span>، ماذا يعني <span class="f">x₀</span>؟', opts: ['موقع الجسم في اللحظة t = 0 (الموقع الابتدائي)', 'الموقع النهائي للجسم', 'المسافة بين نقطتين', 'السرعة الابتدائية'], a: 0, ex: 'x₀ يُؤخذ من الجدول عند t = 0 فقط. والقانون يصلح عندما تكون السرعة ثابتة.'},
+      {t: 'tf', q: 'المسار والبُعد دائماً موجبان، أمّا الإزاحة فقد تكون موجبة أو سالبة أو صفراً.', a: 0, ex: 'صحيح. الإزاحة لها إشارة تدلّ على الاتّجاه.'},
+    ]},
+    {title: 'المرحلة الثانية: الموقع، المسار والإزاحة', skill: 'فهم', lvl: 2, sub: 'جرّب في المختبر ثم أجب.', items: [
+      {lab: 'nl'},
+      {t: 'task', q: 'مهمّة مختبر: ابدأ من <span class="f">x₁ = −2 m</span>، تقدّم إلى <span class="f">7 m</span> ثم ارجع إلى <span class="f">3 m</span>. هذا مثال الولد على الدراجة.', check: () => NL.pts.join() === '-2,7,3', ex: 'المسار <span class="f">9 + 4 = 13 m</span>، والإزاحة <span class="f">3 − (−2) = +5 m</span>.'},
+      {t: 'mc', q: 'في المهمّة السابقة (من −2 إلى 7 ثم إلى 3)، لماذا المسار أكبر من مقدار الإزاحة؟', opts: ['لأنّ الولد رجع جزءاً من الطريق', 'لأنّ الإزاحة سالبة', 'لأنّ المسار يُحسب من البداية للنهاية فقط', 'لا، هما متساويان'], a: 0, ex: 'المسار والإزاحة يتساويان فقط عندما يتحرّك الجسم في اتّجاه واحد دون أن يرجع.'},
+      {t: 'mc', q: 'ما البُعد بين <span class="f">x_P = −6 m</span> و <span class="f">x_Q = 3 m</span>؟', opts: ['9 m', '3 m', '−9 m', '18 m'], a: 0, ex: '<span class="f">d = | 3 − (−6) | = | 3 + 6 | = 9 m</span>.'},
+      {t: 'mc', q: 'جسم بدأ في <span class="f">x₁ = 3 m</span> وكانت إزاحته <span class="f">Δx = −7 m</span>. أين انتهى؟', opts: ['<span class="f">x₂ = −4 m</span> – يسار نقطة الإسناد', '<span class="f">x₂ = 10 m</span>', '<span class="f">x₂ = 4 m</span>', '<span class="f">x₂ = −10 m</span>'], a: 0, ex: '<span class="f">x₂ = x₁ + Δx = 3 + (−7) = −4 m</span>.'},
+      {t: 'mc', q: 'قطّة كانت في <span class="f">x₁ = 6 m</span>، ركضت إلى <span class="f">x₂ = −2 m</span>، ثم رجعت إلى <span class="f">x₃ = 1 m</span>. ما المسار والإزاحة؟', opts: ['<span class="f">S = 11 m , Δx = −5 m</span>', '<span class="f">S = 5 m , Δx = −5 m</span>', '<span class="f">S = 11 m , Δx = 5 m</span>', '<span class="f">S = 9 m , Δx = −11 m</span>'], a: 0, ex: 'المراحل 8 + 3 = 11 m. الإزاحة <span class="f">1 − 6 = −5 m</span>: انتهت 5 m يسار بدايتها.'},
+    ]},
+    {title: 'المرحلة الثالثة: متابعة الحركة', skill: 'تطبيق', lvl: 3, sub: 'الجدول ومسار النقاط وحساب السرعة.', items: [
+      {lab: 'dt'},
+      {t: 'mc', q: 'ما نوع حركة جسم سُجّل موقعه في الجدول؟', fig: tbl([0, 1, 2, 3], [0, 2, 6, 12]), opts: ['سرعة متزايدة (تسارع)', 'سرعة ثابتة', 'سرعة تقلّ', 'الجسم يرجع'], a: 0, skill: 'فهم', ex: 'المسافات في كل ثانية: 2، 4، 6 – تتزايد في زمن ثابت ← تسارع.'},
+      {t: 'mc', q: 'في مسار النقاط التالي الزمن بين النقاط ثابت. ما نوع الحركة؟', fig: dotsFig([0, 9, 16, 21, 24, 25]), opts: ['سرعة تقلّ (تباطؤ)', 'سرعة ثابتة', 'سرعة متزايدة', 'حركة اهتزازية'], a: 0, skill: 'فهم', ex: 'البُعد بين النقاط يقلّ ← الجسم يقطع في كل ثانية مسافة أصغر.'},
+      {lab: 'tr'},
+      {t: 'task', q: 'مهمّة مختبر: اضبط <span class="f">x₀</span> و <span class="f">v</span> بحيث يكون موقع الجسم عند <span class="f">t = 4 sec</span> هو <span class="f">x = 14 m</span>.', check: () => TR.x0 + 4 * TR.v === 14, ex: 'مثلاً <span class="f">x₀ = −6 , v = 5</span>: <span class="f">−6 + 5 · 4 = 14</span>. أو <span class="f">x₀ = 2 , v = 3</span>.'},
+      {t: 'mc', q: 'احسب سرعة الجسم من الجدول:', fig: tbl([0, 1, 2, 3], [30, 20, 10, 0]), opts: ['<span class="f">v = −10 m/sec</span>', '<span class="f">v = 10 m/sec</span>', '<span class="f">v = −30 m/sec</span>', '<span class="f">v = 3 m/sec</span>'], a: 0, ex: '<span class="f">v = (10 − 30) / (2 − 0) = −20 / 2 = −10 m/sec</span>. سالبة: الجسم يتحرّك نحو الاتّجاه السالب.'},
+      {t: 'mc', q: 'جسم يتحرّك بسرعة ثابتة. ما سرعته، وما موقعه عند <span class="f">t = 10 sec</span>؟', fig: tbl([0, 1, 2, 3, 4], [5, 8, 11, 14, 17]), opts: ['<span class="f">v = 3 m/sec , x = 35 m</span>', '<span class="f">v = 3 m/sec , x = 30 m</span>', '<span class="f">v = 5 m/sec , x = 55 m</span>', '<span class="f">v = 17 m/sec , x = 170 m</span>'], a: 0, ex: '<span class="f">v = (11 − 5) / (2 − 0) = 3 m/sec</span>. <span class="f">x = 5 + 3 · 10 = 35 m</span>.'},
+      {t: 'mc', q: 'جسم يتحرّك بسرعة ثابتة حسب الجدول. ما سرعته واتّجاهه؟', fig: tbl([0, 1, 2, 3], [-6, -2, 2, 6]), opts: ['<span class="f">v = 4 m/sec</span> – بالاتّجاه الموجب', '<span class="f">v = −4 m/sec</span> – بالاتّجاه السالب', '<span class="f">v = 2 m/sec</span> – بالاتّجاه الموجب', '<span class="f">v = 6 m/sec</span> – بالاتّجاه الموجب'], a: 0, ex: '<span class="f">v = (2 − (−6)) / (2 − 0) = 8 / 2 = 4 m/sec</span>، موجبة.'},
+      {t: 'mc', q: 'في الجدول السابق <span class="f">(x₀ = −6 m , v = 4 m/sec)</span>، أين يكون الجسم عند <span class="f">t = 5 sec</span>؟', opts: ['<span class="f">x = 14 m</span>', '<span class="f">x = 20 m</span>', '<span class="f">x = 26 m</span>', '<span class="f">x = −26 m</span>'], a: 0, ex: '<span class="f">x = −6 + 4 · 5 = 14 m</span>.'},
+      {t: 'mc', q: 'سيارة موقعها عند t = 0 هو <span class="f">x₀ = 100 m</span>، وسرعتها ثابتة <span class="f">v = −20 m/sec</span>. أين تكون بعد <span class="f">3 sec</span>؟', opts: ['<span class="f">x = 40 m</span>', '<span class="f">x = 160 m</span>', '<span class="f">x = 60 m</span>', '<span class="f">x = −60 m</span>'], a: 0, ex: '<span class="f">x = 100 + (−20) · 3 = 40 m</span>.'},
+    ]},
+    {title: 'المرحلة الرابعة: تحدٍّ', skill: 'تحليل', lvl: 4, sub: 'مسائل متعدّدة الخطوات واكتشاف الأخطاء.', items: [
+      {t: 'task', q: 'مهمّة مختبر: اضبط الجسم بحيث يصل إلى نقطة الإسناد بالضبط عند <span class="f">t = 5 sec</span> وهو يتحرّك بالاتّجاه السالب.', check: () => TR.v < 0 && TR.x0 + 5 * TR.v === 0, ex: 'نحتاج <span class="f">x₀ + 5v = 0</span> مع v سالبة، مثلاً <span class="f">x₀ = 20 , v = −4</span> أو <span class="f">x₀ = 10 , v = −2</span>.'},
+      {t: 'mc', q: 'في السؤال عن السيارة (<span class="f">x₀ = 100 m , v = −20 m/sec</span>)، بعد كم ثانية تصل إلى نقطة الإسناد؟', opts: ['<span class="f">t = 5 sec</span>', '<span class="f">t = 20 sec</span>', '<span class="f">t = 2 sec</span>', '<span class="f">t = 120 sec</span>'], a: 0, ex: 'تقطع 20 m كل ثانية، فتقطع 100 m في 5 sec: <span class="f">100 + (−20) · 5 = 0</span>.'},
+      {t: 'mc', q: 'حسب طالب السرعة من الجدول (30، 20، 10، 0) هكذا: <span class="f">v = (30 − 10) / (2 − 0) = +10 m/sec</span>. ما خطؤه؟', opts: ['عكس الطرح في البسط فقط؛ يجب «النهاية − البداية» فالجواب −10 m/sec', 'قسم على الزمن بدل الضرب', 'اختار لحظتين خطأ؛ يجب t = 0 و t = 3 فقط', 'لا خطأ في الحل'], a: 0, ex: 'البسط والمقام كلاهما «النهاية − البداية»: <span class="f">(x₂ − x₁) / (t₂ − t₁)</span>. يمكن اختيار أيّ لحظتين إذا كانت السرعة ثابتة.'},
+      {t: 'mc', q: 'سيارة A تبدأ من <span class="f">x = 0</span> بسرعة <span class="f">4 m/sec</span>، وسيارة B تبدأ من <span class="f">x = 30 m</span> بسرعة <span class="f">−2 m/sec</span> في نفس اللحظة. متى وأين تلتقيان؟', opts: ['عند <span class="f">t = 5 sec</span> في <span class="f">x = 20 m</span>', 'عند <span class="f">t = 15 sec</span> في <span class="f">x = 0</span>', 'عند <span class="f">t = 3 sec</span> في <span class="f">x = 12 m</span>', 'لا تلتقيان أبداً'], a: 0, ex: 'A: <span class="f">x = 4t</span>، B: <span class="f">x = 30 − 2t</span>. جرّب t = 5: A في 20 وB في <span class="f">30 − 10 = 20</span>. تلتقيان!'},
+      {t: 'tf', q: 'جسم سرعته <span class="f">v = −5 m/sec</span> يتباطأ، لأنّ سرعته سالبة.', a: 1, ex: 'خطأ. الإشارة السالبة تعني أنّ الجسم يتحرّك نحو الاتّجاه السالب فقط. التباطؤ يعني أنّ المسافة في كل ثانية تصغر.'},
+    ]}
+  ]
+};
+
+window.WS.names = ["رؤى ظاهر ظاهر", "تيم ايبان دراوشه", "علي رشدي خطيب", "احمد عقيد نصار", "بيلسان احمد نصار", "مصطفى محمد نصار", "امير محمد صوالحة", "يافا علي صح", "احمد محمد عاصلة", "الين مصطفى عاصلة", "باسل مروان عاصلة", "جويرية امين عاصلة", "جوليا شادي عاصلة", "جنى سامح عاصلة", "كرم محمود عاصلة", "ليا اكرم عاصلة", "ميرال عبد الكريم عاصلة", "مرعب علا عاصلة", "نوال عبدالله عاصلة", "نمر عدوان عاصله", "سلمى عمار عاصلة", "عدنان وهيب عاصلة", "عمر احمد عاصلة", "ريماس عبد الله عاصلة", "رسيل بلال عاصلة", "ساره شادي عاصلة", "نايا مدين عاصلة ظاهر", "ديما فراس علي", "يارا وائل علي", "احمد محمود عرابي"];
+
+</script>
+<script>
+{
+const W = window.WS;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LET = ['أ','ب','ج','د','هـ','و'];
+const LVN = {1:'سهل',2:'متوسط',3:'صعب',4:'تحدٍّ'};
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const Q = []; const st = {}; let student = '', t0 = 0, finished = false;
+
+/* ---------- render ---------- */
+const main = $('#main');
+let html = '';
+W.sections.forEach((sec, si) => {
+  html += `<section class="sec" id="s${si}"><h2>${sec.title}<small>${sec.skill}</small></h2><p>${sec.sub || ''}</p></section>`;
+  sec.items.forEach(it => {
+    if (it.lab) { const L = W.labs[it.lab]; html += `<div class="card lab" id="lab-${it.lab}"><span class="tag">مختبر تفاعلي</span><h3>${L.title}</h3><p class="desc">${L.desc}</p><div class="labbody">${L.html}</div></div>`; return; }
+    it.skill = it.skill || sec.skill; it.lvl = it.lvl || sec.lvl; it.i = Q.length; Q.push(it);
+    html += qHTML(it);
+  });
+});
+main.innerHTML = html;
+$('#mCount').textContent = Q.length + ' سؤالاً';
+Object.keys(W.labs).forEach(k => { const L = W.labs[k]; if (L.init) L.init(document.getElementById('lab-' + k)); });
+Q.forEach(bind);
+
+function qHTML(q) {
+  const n = q.i + 1;
+  let b = '';
+  if (q.t === 'mc' || q.t === 'tf') {
+    if (q.t === 'tf') q.opts = ['صح', 'خطأ'];
+    q.order = q.t === 'tf' || q.fixed ? q.opts.map((_, i) => i) : shuffle(q.opts.map((_, i) => i));
+    b = `<div class="opts">${q.order.map((oi, k) => `<button class="opt" data-o="${oi}"><span class="L">${LET[k]}</span><span>${q.opts[oi]}</span></button>`).join('')}</div>`;
+  } else if (q.t === 'match') {
+    const rights = shuffle(q.pairs.map(p => p[1]));
+    b = `<table class="m">${q.pairs.map((p, k) => `<tr><td style="width:46%">${p[0]}</td><td><select data-k="${k}"><option value="">اختر…</option>${rights.map(r => `<option>${esc(r)}</option>`).join('')}</select></td></tr>`).join('')}</table>`;
+  } else if (q.t === 'sort') {
+    q.items = shuffle(q.items);
+    b = q.items.map((it, k) => `<div class="srow" data-k="${k}"><span>${it[0]}</span><span class="segs">${q.bins.map((bn, bi) => `<button class="seg" data-b="${bi}">${bn}</button>`).join('')}</span></div>`).join('');
+  } else if (q.t === 'order') {
+    q.pool = shuffle(q.items.map((_, i) => i));
+    b = `<div class="pool">${q.pool.map(i => `<button class="seg" data-i="${i}">${q.items[i]}</button>`).join('')}</div><div class="seq"><em>اضغط على البطاقات بالترتيب الصحيح…</em></div>`;
+  } else if (q.t === 'task') {
+    b = `<p class="hint">استعمل المختبر أعلاه، ثم اضغط «تحقّق» وهو مضبوط كما هو مطلوب.</p>`;
+  }
+  return `<div class="card q" id="q${n}" data-i="${q.i}"><div class="qh"><span class="num">${n}</span><span class="chip">${q.skill}</span><span class="lv" title="${LVN[q.lvl]}">${[1,2,3,4].map(k => `<i class="${k <= q.lvl ? 'on' : ''}"></i>`).join('')}</span><span class="chip">${LVN[q.lvl]}</span></div>
+  <p class="qt">${q.q}</p>${q.fig ? `<div class="fig">${q.fig}</div>` : ''}${b}
+  <div class="act">${q.t === 'order' ? '<button class="btn ghost rs">مسح الترتيب</button>' : ''}<button class="btn ck" disabled>تحقّق</button></div><div class="fb"></div></div>`;
+}
+
+function bind(q) {
+  const el = document.getElementById('q' + (q.i + 1)), ck = el.querySelector('.ck');
+  q.el = el; q.ans = null;
+  if (q.t === 'mc' || q.t === 'tf') {
+    el.querySelectorAll('.opt').forEach(o => o.onclick = () => { el.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); o.classList.add('sel'); q.ans = +o.dataset.o; ck.disabled = false; });
+  } else if (q.t === 'match') {
+    const ss = el.querySelectorAll('select'); ss.forEach(s => s.onchange = () => { ck.disabled = [...ss].some(x => !x.value); });
+  } else if (q.t === 'sort') {
+    q.pick = {}; el.querySelectorAll('.srow').forEach(r => r.querySelectorAll('.seg').forEach(b => b.onclick = () => { r.querySelectorAll('.seg').forEach(x => x.classList.remove('on')); b.classList.add('on'); q.pick[r.dataset.k] = +b.dataset.b; ck.disabled = Object.keys(q.pick).length < q.items.length; }));
+  } else if (q.t === 'order') {
+    q.seq = []; const seq = el.querySelector('.seq');
+    const draw = () => { seq.innerHTML = q.seq.length ? q.seq.map((i, k) => `<span class="seg">${k + 1}. ${q.items[i]}</span>`).join('<em>←</em>') : '<em>اضغط على البطاقات بالترتيب الصحيح…</em>'; ck.disabled = q.seq.length < q.items.length; };
+    el.querySelectorAll('.pool .seg').forEach(b => b.onclick = () => { q.seq.push(+b.dataset.i); b.disabled = true; draw(); });
+    el.querySelector('.rs').onclick = () => { q.seq = []; el.querySelectorAll('.pool .seg').forEach(b => b.disabled = false); draw(); };
+  } else if (q.t === 'task') { ck.disabled = false; }
+  ck.onclick = () => check(q);
+}
+
+function check(q) {
+  if (st[q.i] !== undefined || finished) return;
+  const el = q.el; let sc = 0, msg = '';
+  if (q.t === 'mc' || q.t === 'tf') {
+    sc = q.ans === q.a ? 1 : 0;
+    el.querySelectorAll('.opt').forEach(o => { const v = +o.dataset.o; if (v === q.a) o.classList.add('right'); else if (v === q.ans) o.classList.add('wrong'); });
+  } else if (q.t === 'match') {
+    let c = 0; el.querySelectorAll('select').forEach(s => { const ok = s.value === q.pairs[+s.dataset.k][1]; if (ok) c++; s.classList.add(ok ? 'right' : 'wrong'); if (!ok) { s.insertAdjacentHTML('afterend', `<div class="hint">الصحيح: ${q.pairs[+s.dataset.k][1]}</div>`); } });
+    sc = c / q.pairs.length; msg = `${c} من ${q.pairs.length} صحيحة. `;
+  } else if (q.t === 'sort') {
+    let c = 0; el.querySelectorAll('.srow').forEach(r => { const k = r.dataset.k, ok = q.pick[k] === q.items[k][1]; if (ok) c++; r.classList.add(ok ? 'right' : 'wrong'); if (!ok) r.insertAdjacentHTML('beforeend', `<span class="hint" style="width:100%;margin:0">الصحيح: ${q.bins[q.items[k][1]]}</span>`); });
+    sc = c / q.items.length; msg = `${c} من ${q.items.length} صحيحة. `;
+  } else if (q.t === 'order') {
+    let c = 0; q.seq.forEach((v, k) => { if (v === k) c++; });
+    sc = c === q.items.length ? 1 : Math.round(c / q.items.length * 2) / 4;
+    msg = c === q.items.length ? '' : `الترتيب الصحيح: ${q.items.join(' ← ')}. `;
+    el.querySelector('.rs').disabled = true;
+  } else if (q.t === 'task') {
+    sc = q.check() ? 1 : 0;
+  }
+  st[q.i] = sc; el.classList.add('locked');
+  el.querySelector('.ck').disabled = true;
+  const fb = el.querySelector('.fb');
+  fb.className = 'fb show ' + (sc >= 0.999 ? 'ok' : 'no');
+  fb.innerHTML = `<b>${sc >= 0.999 ? 'أحسنت! إجابة صحيحة.' : sc > 0 ? 'إجابة صحيحة جزئياً.' : 'ليست الإجابة الصحيحة – تعلّم من الشرح:'}</b>${msg}${q.ex || ''}`;
+  upd();
+}
+
+function upd() {
+  const done = Object.keys(st).length;
+  $('#pg').style.width = (done / Q.length * 100) + '%';
+  $('#pgt').textContent = done + ' / ' + Q.length;
+  const left = Q.length - done;
+  $('#leftTxt').textContent = left ? `بقي ${left} أسئلة بدون تحقّق. أجب عنها كلّها قبل الإنهاء.` : 'أجبت عن كل الأسئلة. اضغط لحساب علامتك النهائية.';
+}
+
+/* ---------- gate ---------- */
+let nm = $('#nm'); const go = $('#go');
+if (W.names && W.names.length) {
+  nm.insertAdjacentHTML('afterend', `<select id="nmS" style="flex:1 1 240px"><option value="">اختر اسمك من القائمة…</option>${W.names.map(n => `<option>${esc(n)}</option>`).join('')}</select>`);
+  nm.remove(); nm = $('#nmS'); document.querySelector('#gate label').textContent = 'اختر اسمك من قائمة طلاب الصف ' + W.cls + ' لتبدأ:';
+  nm.onchange = () => { go.disabled = !nm.value; };
+} else
+nm.oninput = () => { go.disabled = nm.value.trim().split(/\s+/).length < 2 || nm.value.trim().length < 5; };
+nm.onkeydown = e => { if (e.key === 'Enter' && !go.disabled) go.click(); };
+go.onclick = () => { student = nm.value.trim().replace(/\s+/g, ' '); t0 = Date.now(); $('#gate').classList.add('hid'); $('#lockMsg').classList.add('hid'); $('#main').classList.remove('blur'); $('#endbox').classList.remove('blur'); $('#who').textContent = student; document.getElementById('s0').scrollIntoView({behavior: 'smooth'}); };
+try { const pn = new URLSearchParams(location.search).get('n'); if (pn && W.names && W.names.includes(pn)) { nm.value = pn; go.disabled = false; $('#gate .hint').insertAdjacentHTML('beforebegin', `<p class="hint"><a href="index.html" style="color:var(--ac);font-weight:600">→ ليس اسمك أو ليس صفّك؟ ارجع لاختيار الصف</a></p>`); } } catch (e) {}
+$('#toGate').onclick = () => { $('#gate').scrollIntoView({behavior: 'smooth', block: 'center'}); setTimeout(() => nm.focus(), 400); };
+upd();
+
+/* ---------- finish ---------- */
+$('#fin').onclick = () => { const left = Q.length - Object.keys(st).length; if (left) { $('#dlgT').textContent = `بقي ${left} أسئلة بدون تحقّق، وستُحسب صفراً. هل تريد الإنهاء الآن؟`; $('#dlg').classList.add('show'); } else finish(); };
+$('#finNo').onclick = () => { $('#dlg').classList.remove('show'); const f = Q.find(q => st[q.i] === undefined); if (f) f.el.scrollIntoView({behavior: 'smooth', block: 'center'}); };
+$('#finYes').onclick = () => { $('#dlg').classList.remove('show'); finish(); };
+
+function hash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
+
+function finish() {
+  if (finished) return; finished = true;
+  Q.forEach(q => { if (st[q.i] === undefined) { st[q.i] = 0; q.el.classList.add('locked'); q.el.querySelector('.ck').disabled = true; } });
+  const pts = Q.reduce((s, q) => s + st[q.i], 0);
+  const grade = Math.round(pts / Q.length * 100);
+  const mins = Math.max(1, Math.round((Date.now() - t0) / 60000));
+  const skills = {}; Q.forEach(q => { const s = skills[q.skill] || (skills[q.skill] = [0, 0]); s[0] += st[q.i]; s[1]++; });
+  const skStr = Object.entries(skills).map(([k, v]) => k + ': ' + Math.round(v[0] / v[1] * 100) + '%').join(' | ');
+  const wrong = Q.filter(q => st[q.i] < 0.999).map(q => q.i + 1);
+  const word = grade >= 90 ? 'ممتاز' : grade >= 80 ? 'جيد جداً' : grade >= 70 ? 'جيد' : grade >= 55 ? 'مقبول' : 'يحتاج إلى مراجعة';
+  const msg = grade >= 90 ? 'عمل رائع! أنت متمكّن من الموضوع – استمر هكذا.' : grade >= 80 ? 'أحسنت! فهمك جيد جداً. راجع الأسئلة القليلة التي أخطأت فيها.' : grade >= 70 ? 'جيد! راجع الأسئلة الخاطئة واقرأ شرحها لتصل إلى الامتياز.' : grade >= 55 ? 'بداية جيدة، لكنك تحتاج إلى مراجعة الملخص ثم حلّ الأسئلة الخاطئة مرة أخرى.' : 'لا بأس – هذه فرصة للتعلّم. اقرأ الملخص من جديد وراجع شرح كل سؤال، ويمكنك أن تسألني في الحصة.';
+  const TIP = {'معرفة': 'راجع التعريفات والرموز والوحدات (الجزء 1 في الملخص).', 'فهم': 'اقرأ قسم «ماذا عليّ أن أفهم؟» وجرّب المختبرات مرة أخرى.', 'تطبيق': 'حلّ الأمثلة المحلولة في الجزء 3 خطوة خطوة.', 'تحليل': 'أعد أسئلة التحدّي ببطء، واكتب المعطيات قبل الحل.'};
+  const lvlW = p => p >= 85 ? 'متمكّن' : p >= 70 ? 'جيد' : p >= 50 ? 'يحتاج تعزيزاً' : 'يحتاج مراجعة';
+  const skRows = Object.entries(skills).map(([k, v]) => [k, Math.round(v[0] / v[1] * 100), v[1]]);
+  const tips = skRows.filter(r => r[1] < 70).map(r => `<li><b>${r[0]}:</b> ${TIP[r[0]] || ''}</li>`).join('');
+  const now = new Date(); const date = now.toLocaleDateString('en-GB');
+  const sig = hash([W.code, student, grade, SECRET].join('|'));
+  const params = new URLSearchParams({c: W.code, cls: W.cls, n: student, g: grade, v: word, p: (Math.round(pts * 100) / 100), t: Q.length, m: mins, sk: skStr, w: wrong.join(','), sig});
+  const link = SHEET_URL && SHEET_URL.startsWith('https://') ? SHEET_URL + '?' + params.toString() : '';
+  const logo = document.querySelector('.school img').src;
+  const r = $('#res');
+  r.innerHTML = `<div class="evc"><div class="evh"><img src="${logo}" alt=""><div><b>مدرسة البخاري الشاملة – عرابة</b><span>علوم وتكنولوجيا · المعلّمة منى مصطفى</span></div><span class="ttl">بطاقة تقييم</span></div>
+  <div class="evb"><div class="info"><div><small>الطالب/ة</small><b>${esc(student)}</b></div><div><small>الصف</small><b>${W.cls}</b></div><div><small>الموضوع</small><b>${W.topic}</b></div><div><small>التاريخ · المدّة</small><b class="f">${date} · ${mins} min</b></div></div>
+  <div class="stamp"><div class="ring" style="--p:${grade}"><div><span><b>${grade}</b><br><small>من 100</small></span></div></div>
+  <div><h2 style="font-size:28px">التقدير: ${word}</h2><p style="margin:4px 0">${msg}</p><p class="hint">مجموع النقاط ${Math.round(pts * 100) / 100} من ${Q.length} سؤالاً</p></div></div>
+  <table class="ev"><tr><th>المهارة</th><th class="cnt">عدد الأسئلة</th><th style="width:34%">النتيجة</th><th>النسبة</th><th>المستوى</th></tr>
+  ${skRows.map(([k, p, n]) => `<tr><td><b>${k}</b></td><td class="cnt">${n}</td><td><div class="bar2"><s style="width:${p}%"></s></div></td><td><b>${p}%</b></td><td>${lvlW(p)}</td></tr>`).join('')}</table>
+  ${tips ? `<div class="note"><b>توصيات المعلّمة لك:</b><ul style="margin:6px 0 0;padding-inline-start:20px">${tips}</ul></div>` : ''}
+  ${wrong.length ? `<p class="miss">أسئلة للمراجعة (اضغط للانتقال): ${wrong.map(n => `<a href="#q${n}">${n}</a>`).join('')}</p>` : '<p>لم تخطئ في أي سؤال. رائع!</p>'}
+  <div class="note">تُدرَج علامتك <b>${grade}</b> وتقديرك <b>${word}</b> في ملف علامات الصف ${W.cls} عند الضغط على زرّ الإرسال.</div>
+  <div class="signrow"><span>رمز التحقّق: <span class="f">${sig}</span></span><span>توقيع المعلّمة: <b>منى مصطفى</b></span></div></div></div>
+  <div class="act">${link ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener" id="send">أرسل علامتي إلى ملف العلامات</a>` : '<span class="hint">رابط التسجيل في ملف العلامات لم يُضبط بعد. صوّر بطاقة التقييم وأرسلها للمعلّمة.</span>'}</div>
+  <p class="hint">بعد الضغط تُفتح صفحة تؤكّد أن علامتك سُجّلت. اضغط مرّة واحدة فقط، ويمكنك تصوير بطاقة التقييم للاحتفاظ بها.</p>`;
+  r.classList.add('show'); $('#fin').disabled = true;
+  const s = $('#send'); if (s) s.addEventListener('click', () => { s.textContent = 'تم فتح صفحة التسجيل ✓'; setTimeout(() => { s.style.pointerEvents = 'none'; s.style.opacity = .6; }, 50); });
+  r.scrollIntoView({behavior: 'smooth'});
+}
+}
+</script>
+</body>
+</html>
