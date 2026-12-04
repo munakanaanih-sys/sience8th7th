@@ -453,7 +453,7 @@ function finish() {
   const tips = skRows.filter(r => r[1] < 70).map(r => `<li><b>${r[0]}:</b> ${TIP[r[0]] || ''}</li>`).join('');
   const now = new Date(); const date = now.toLocaleDateString('en-GB');
   const sig = hash([W.code, student, grade, SECRET].join('|'));
-  const params = new URLSearchParams({c: W.code, cls: W.cls, n: student, g: grade, v: word, p: (Math.round(pts * 100) / 100), t: Q.length, m: mins, sk: skStr, w: wrong.join(','), sig});
+  const params = new URLSearchParams({code: W.code, cls: W.cls, n: student, g: grade, v: word, p: (Math.round(pts * 100) / 100), t: Q.length, m: mins, sk: skStr, w: wrong.join(','), sig});
   const link = SHEET_URL && SHEET_URL.startsWith('https://') ? SHEET_URL + '?' + params.toString() : '';
   const logo = document.querySelector('.school img').src;
   const r = $('#res');
