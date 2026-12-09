@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورقة عمل: الكيمياء – الثامن</title>
+<meta name="claude:search" content="ورقة عمل تفاعلية في الكيمياء للصف الثامن عن تصنيف المواد، مبنى الذرة والأيونات، الفلزات واللافلزات، الجدول الدوري والروابط، وعدّ الذرات في الصيغ. يختار الطالب صفّه واسمه ويجيب عن أسئلة اختيار، صح وخطأ، تصنيف، حساب وتحليل رسم جسيمات، ثم يحصل على بطاقة تقييم من 100 مع نصائح للمراجعة. مسموح بمحاولتين لكل طالب.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: دافئ وواضح لطلاب الصف الثامن، مثل كرّاسة ميدانية لعالِم أحياء
+   IDEA: دفتر مختبر كيمياء: من الذرة إلى المركّب – كل قسم "محطة"
+   PICTURE: موجات في الترويسة + أوعية جسيمات ملوّنة (ذرات وجزيئات)
+   COLOUR/TYPE: أخضر مزرقّ (تيل) مهيمن، رملي مساند، برتقالي حادّ؛ Noto Kufi للعناوين وNoto Naskh للنص
+   LAYOUT: عمود واحد هادئ، بطاقات أسئلة متتالية، شريط تقدّم ثابت */
+:root{color-scheme:light dark;--bg:light-dark(#f5f3ee,#0e1420);--card:light-dark(#fffefb,#151d2b);--ink:light-dark(#121b2a,#e8edf5);--mut:light-dark(#5a6475,#9fabbe);--g:light-dark(#0e5e66,#62c7cf);--g2:light-dark(#dff0f0,#14302f);--sand:light-dark(#efe3c8,#2a2a1e);--co:light-dark(#d9621f,#ff9a5a);--line:light-dark(#d8d4ca,#2a3548);--ok:light-dark(#1f7a4a,#5fd393);--bad:light-dark(#c0392b,#ff7b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Naskh Arabic",Tahoma,serif;overflow-x:clip}
+h1,h2,h3,.k{font-family:"Noto Kufi Arabic",Tahoma,sans-serif;line-height:1.3;text-wrap:balance}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+button,select,input{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+.hide{display:none!important}
+@media(max-width:520px){.brand{flex-direction:column;align-items:flex-start;gap:10px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#0e5e66;color:#fff;position:relative;overflow:hidden}
+.hero svg.scene{position:absolute;inset:auto 0 0 0;width:100%;height:120px}
+.hero .wrap{position:relative;padding-top:28px;padding-bottom:130px}
+.brand{display:flex;gap:18px;align-items:center}.logo{flex:none;width:clamp(84px,14vw,120px);aspect-ratio:1;background:#fff;border-radius:50%;padding:10px;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}.logo{overflow:hidden}.logo img{width:78%;height:78%;object-fit:contain}
+.school{font-size:14px;opacity:.9;font-family:"Noto Kufi Arabic",sans-serif}
+.hero h1{font-size:clamp(28px,5vw,44px);margin:6px 0 4px;color:#fff}
+.hero p{margin:0;opacity:.92;max-width:60ch}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo"><img src="data:image/jpeg;base64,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" alt="شعار مدرسة البخاري الشاملة – عرابة"></div>
+      <div>
+        <div class="school">مدرسة البخاري الشاملة – عرابة · علوم (كيمياء) · الصف الثامن</div>
+        <h1>المادة والذرة والروابط الكيميائية</h1>
+        <p>ورقة عمل تفاعلية · العلامة من 100 · محاولتان فقط لكل طالب</p>
+      </div>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+    
+    <path d="M0 80 Q200 30 420 70 T860 60 T1200 70 V120 H0Z" fill="#1a7a80"/>
+    <path d="M0 100 Q260 60 520 95 T1000 88 T1200 96 V120 H0Z" fill="#2f9aa0"/>
+    <path d="M0 120 V108 Q300 92 600 110 T1200 104 V120Z" fill="var(--bg)"/>
+  </svg>
+</header>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px);margin:18px 0;box-shadow:0 2px 0 var(--line)}
+.start{margin-top:-60px;position:relative}
+.start h2{font-size:22px;margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+select{min-height:48px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 260px}
+.btn{min-height:48px;padding:8px 22px;border-radius:12px;border:0;background:var(--co);color:#fff;font-family:"Noto Kufi Arabic",sans-serif;font-weight:700}
+.btn.sec{background:var(--g2);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:15px;color:var(--mut);margin:10px 0 0}
+.att{font-family:"Noto Kufi Arabic",sans-serif;font-size:15px;margin-top:10px}
+.att b{color:var(--co)}
+</style>
+<main class="wrap">
+  <section class="card start" id="startCard">
+    <h2>قبل أن تبدأ</h2>
+    <div class="row">
+      <select id="clsSel" aria-label="اختر صفّك" style="flex:0 1 200px"><option value="">— اختر صفّك —</option></select>
+      <select id="nameSel" aria-label="اختر اسمك" disabled><option value="">— اختر اسمك —</option></select>
+      <button class="btn" id="startBtn" disabled>ابدأ الحل</button>
+    </div>
+    <div class="att" id="attInfo"></div>
+    <p class="note">تُحسب المحاولة لحظة الضغط على «ابدأ الحل». عندك محاولتان فقط، والعلامة المعتمدة هي الأعلى بينهما. اقرأ كل سؤال جيّدًا قبل أن تجيب.</p>
+  </section>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.bar .row{justify-content:space-between;font-family:"Noto Kufi Arabic",sans-serif;font-size:14px}
+.track{height:8px;background:var(--g2);border-radius:9px;overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+.sec-h{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin:34px 0 4px}
+.sec-h h2{font-size:24px;margin:0;color:var(--g)}
+.num{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 0}.num input{min-height:48px;width:8em;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}.num input.good{border-color:var(--ok)}.num input.badc{border-color:var(--bad)}
+.f{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;white-space:nowrap}
+table.dt{width:100%;border-collapse:collapse;font-size:15px}table.dt th,table.dt td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:start}table.dt td.n{white-space:nowrap;direction:ltr;text-align:right}
+.sec-h span{font-family:"Noto Kufi Arabic",sans-serif;font-size:14px;background:var(--sand);padding:3px 12px;border-radius:20px}
+.lead{color:var(--mut);margin:0 0 6px;font-size:16px}
+.q h3{font-size:17px;margin:0 0 12px;font-weight:700}
+.q h3 small{font-weight:500;color:var(--mut);font-size:13px;margin-inline-start:6px;white-space:nowrap}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:start;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.opt::before{content:"";flex:none;width:18px;height:18px;margin-top:5px;border-radius:50%;border:2px solid var(--mut)}
+.opt.on{border-color:var(--g);background:var(--g2)}
+.opt.on::before{border-color:var(--g);background:radial-gradient(var(--g) 45%,transparent 50%)}
+.tf{display:flex;gap:8px;margin-bottom:10px}
+.tf .opt{width:auto;flex:1}
+.sub{font-size:15px;color:var(--mut);margin:6px 0}
+.q.miss{border-color:var(--co);box-shadow:0 0 0 2px var(--co)}
+.q.right{border-color:var(--ok)}.q.wrong{border-color:var(--bad)}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.badc{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+</style>
+  <div id="sheet" class="hide">
+    <div class="bar"><div class="row"><span id="who"></span><span id="prog">0 / 0</span></div><div class="track"><i id="pbar"></i></div></div>
+    <div id="qs"></div>
+
+<style>
+.pair{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+.pair:first-of-type{border-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:6px 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:56px;padding:10px;border-radius:12px;background:var(--g2);margin-bottom:10px}
+.chain .lnk{padding:6px 12px;background:var(--card);border-radius:10px;border:1px solid var(--line);font-weight:600}
+.chain .ar{color:var(--g);font-weight:800}
+.fig{position:relative;background:var(--bg);border-radius:12px;border:1px solid var(--line);padding:10px}
+.fig svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:15px;margin-top:6px}
+.legend i{display:inline-block;width:30px;height:0;border-top:4px solid var(--g);vertical-align:middle;margin-inline-end:6px}
+.legend i.d{border-top:4px dashed var(--co)}
+@media(max-width:600px){.pair{grid-template-columns:1fr}}
+.submit{text-align:center;margin:30px 0 50px}
+</style>
+    <div class="submit"><button class="btn" id="subBtn">إنهاء وتسليم</button><p class="note" id="subNote"></p></div>
+  </div>
+
+<style>
+.res{border:0;background:#0e5e66;color:#fff;text-align:center;padding:28px 20px}
+.res .nm{font-family:"Noto Kufi Arabic",sans-serif;opacity:.9}
+.score{font:800 clamp(64px,14vw,110px)/1 "Noto Kufi Arabic",sans-serif;margin:10px 0 0}
+.score small{font-size:.35em;opacity:.8}
+.lvl{display:inline-block;margin-top:10px;background:#fff;color:#0e5e66;padding:4px 18px;border-radius:20px;font-family:"Noto Kufi Arabic",sans-serif;font-weight:800}
+.res p{margin:12px auto 0;max-width:52ch}
+.parts{display:grid;gap:10px}
+.prow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.prow .t{height:12px;background:var(--g2);border-radius:9px;overflow:hidden}
+.prow .t i{display:block;height:100%;background:var(--g)}
+.prow b{text-align:left;white-space:nowrap;font-family:"Noto Kufi Arabic",sans-serif;font-size:14px}
+.adv li{margin-bottom:8px}
+.adv b{color:var(--co)}
+@media(max-width:520px){.prow{grid-template-columns:1fr 4.5em}.prow .t{grid-column:1/-1;order:3}}
+</style>
+  <section id="result" class="hide">
+    <div class="card res" id="resTop"></div>
+    <div class="card"><h3 style="margin-top:0">العلامة حسب أجزاء ورقة العمل</h3><div class="parts" id="parts"></div></div>
+    <div class="card"><h3 style="margin-top:0">ماذا عليّ أن أراجع؟</h3><ul class="adv" id="adv"></ul></div>
+    <div class="card"><div class="row">
+      <button class="btn" id="copyBtn">نسخ النتيجة لإرسالها للمعلمة</button>
+      <button class="btn sec" id="againBtn">المحاولة الثانية</button>
+      <button class="btn sec hide" id="keyBtn">عرض الإجابات الصحيحة</button>
+    </div><p class="note" id="copyNote">انسخ النتيجة والصقها في تسليم المهمة في Classroom، أو التقط صورة لبطاقة التقييم.</p></div>
+  </section>
+
+<style>
+.teach{margin:40px 0 30px;text-align:center}
+.teach button{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:44px}
+#tPanel input{min-height:48px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:10em}
+#tPanel table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+#tPanel td,#tPanel th{padding:8px;border-bottom:1px solid var(--line);text-align:start}
+#tPanel td.n{text-align:left;white-space:nowrap}
+.mini{min-height:36px;padding:2px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+</style>
+  <div class="teach"><button id="tBtn">لوحة المعلمة</button></div>
+  <section class="card hide" id="tPanel">
+    <h3 style="margin-top:0">لوحة المعلمة – نتائج هذا الجهاز</h3>
+    <div class="row" id="tLogin"><input id="pin" type="password" inputmode="numeric" placeholder="الرمز" aria-label="رمز المعلمة"><button class="btn" id="pinBtn">دخول</button><span id="pinMsg" class="note"></span></div>
+    <div id="tBody" class="hide">
+      <div class="scroll"><table class="stack"><thead><tr><th>الصف</th><th>الطالب</th><th>المحاولة 1</th><th>المحاولة 2</th><th>المعتمدة</th><th></th></tr></thead><tbody id="tRows"></tbody></table></div>
+      <div class="row" style="margin-top:12px"><button class="btn sec" id="tCopy">نسخ كل النتائج</button><span class="note" id="tNote"></span></div>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+const F=x=>`<bdi class="f">${x}</bdi>`;
+const CLASSES={
+ "الثامن ج":["سارة سعيد طه","رسل عمر محمد","بشار ريان نصار","راما مهران نصار","مراد أحمد سليمان","آلاء أحمد عاصلة","آلاء نسيم عاصلة","أمجد عروة عاصلة","أروى حسام عاصلة","بيلسان محمد عاصلة","جنات عبد الله عاصلة","حلا جبريل عاصلة","ليان نعيم عاصلة","مهدي مهند عاصلة","محمد علاء علاء عاصلة","مصطفى باسل عاصلة","مصطفى رفعت عاصلة","نورسان عرسان عاصلة","عثمان صالح عاصلة","فرات رامي عاصلة","رؤى سرحان عاصلة","تيا علاء عاصلة","تيماء معين عاصلة","حسن يزيد عاصلة","آدم علي علي","ريماس مصطفى عرابي","تولين باسل شحادة"],
+ "الثامن د":["ليان بلال غزال","كنان أيمن داوود","عمر أسامة دراوشة","جوري أمير حلو","يزن محمد ياسين","ياسر مصطفى مصطفى","حمزة عقيد نصار","يوسف عادل نصار","سيرين عماد نصار","خالد عبد الله صح","إبراهيم عيناد عاصلة","بيان عاطف عاصلة","وئام عماد عاصلة","كامل غالب عاصلة","لمار محمود عاصلة","محمد سامح عاصلة","معتز جلال عاصلة","صالح علي عاصلة","صبا منيب عاصلة","علي سليم عاصلة","علي عروة عاصلة","كنان محمود عاصلة","راما محمد عاصلة","رتيل باسل عاصلة","شام حسام عاصلة","تالين معاوية عاصلة","تمام عثمان عاصلة","سما مهند علي"]
+};
+const PIN="2026", KEY="chem8_bukhari_attempts", MAX=2;
+const S1="ملخّص تصنيف المواد ومبنى الذرة", S2="ملخّص الجدول الدوري والروابط";
+const TOPICS={
+ pure:`تصنيف المواد: مادة نقية ومخلوط، عنصر ومركّب – ${S1}: بند 1.1، 2.1، 2.2، 3.3`,
+ formula:`الصيغة الكيميائية وعدّ الذرات والجزيئات (المعامل والرقم الصغير) – ${S1}: بند 1.2، و${S2}: بند 1.5، 2.4، 3.3`,
+ atom:`مبنى الذرة، العدد الذري والعدد الكتلي، ولماذا الذرة متعادلة – ${S1}: بند 1.4، 1.5، 2.4`,
+ ions:`الأيونات وقانون رقم الشحنة (p − e) – ${S1}: بند 1.6، 2.5، 3.1، 3.2`,
+ metals:`الفلزات واللافلزات: صفاتها ومكانها في الجدول الدوري – ${S1}: بند 1.7، و${S2}: بند 1.2`,
+ periodic:`الجدول الدوري والعائلات (السطر، العمود، المدار الأخير) – ${S2}: بند 1.1، 1.3، 2.2`,
+ bonds:`الروابط وأنواع المركّبات (أيوني، جزيئي، سبيكة) – ${S2}: بند 1.4، 2.1، 3.2`
+};
+
+function particles(){
+ const C1="#e0663a",C2="#2c8fb0",C3="#7a8a2a";
+ const box=(x,lbl,parts)=>`<rect x="${x}" y="30" width="140" height="150" rx="14" fill="var(--g2)" stroke="var(--g)" stroke-width="3"/>
+ <text x="${x+70}" y="20" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">وعاء (${lbl})</text>${parts.map(p=>p(x)).join("")}`;
+ const at=(a,b,c)=>x=>`<circle cx="${x+a}" cy="${b}" r="10" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;
+ const di=(a,b,c1,c2)=>x=>at(a-9,b,c1)(x)+at(a+9,b,c2)(x);
+ const tri=(a,b)=>x=>at(a-17,b,C2)(x)+at(a,b,C1)(x)+at(a+17,b,C2)(x);
+ const P1=[[30,60],[90,55],[60,100],[110,110],[35,150],[95,155]].map(([a,b])=>at(a,b,C1));
+ const P2=[[40,60],[100,70],[50,115],[100,125],[60,160]].map(([a,b])=>di(a,b,C2,C2));
+ const P3=[[45,60],[100,85],[45,120],[95,150]].map(([a,b])=>tri(a,b));
+ const P4=[di(40,60,C2,C2),at(105,58,C1),tri(70,105),at(30,150,C3),di(100,155,C2,C2),at(120,110,C3)];
+ return `<div class="card"><div class="fig"><svg viewBox="0 0 640 190" role="img" aria-label="أربعة أوعية فيها ذرات وجزيئات بألوان مختلفة">
+ ${box(480,1,P1)}${box(325,2,P2)}${box(170,3,P3)}${box(15,4,P4)}</svg></div><p class="note" style="margin:6px 0 0">كل دائرة تمثّل ذرة، والدوائر الملتصقة ذرات مرتبطة (جزيء). كل لون يمثّل نوعًا من الذرات.</p></div>`;
+}
+
+const SECS=[
+ {id:"A",t:"المحطة الأولى: أتذكّر المصطلحات",lv:"تذكّر",pts:20,lead:"اختر الإجابة الصحيحة. (4 علامات لكل سؤال)",q:[
+  {k:"mc",p:4,tp:"atom",t:"ما اسم الجسيم الذي لا يحمل شحنة، ويوجد في نواة الذرة؟",o:["البروتون","النيوترون","الإلكترون","الأيون"],a:1},
+  {k:"mc",p:4,tp:"atom",t:`العدد الذري ${F("Z")} هو:`,o:["عدد النيوترونات في النواة","عدد البروتونات في النواة","مجموع البروتونات والنيوترونات","عدد الإلكترونات في الأيون"],a:1},
+  {k:"mc",p:4,tp:"metals",t:"أيّ مجموعة فيها لافلزات فقط؟",o:[F("K, Ca, Zn"),F("N, P, I"),F("Al, O, S"),F("Hg, Br, C")],a:1},
+  {k:"mc",p:4,tp:"periodic",t:"عائلة الهالوجينات (مثل الكلور والفلور) موجودة في العمود رقم:",o:["1","2","7","8"],a:2},
+  {k:"mc",p:4,tp:"bonds",t:"عندما يتّحد فلز مع لافلز، تتكوّن بينهما:",o:["رابطة أيونية ومركّب أيوني","رابطة جزيئية بمشاركة زوج إلكترونات","سبيكة","لا تتكوّن أيّ رابطة"],a:0}
+ ]},
+ {id:"B",t:"المحطة الثانية: أفهم وأفسّر",lv:"فهم",pts:20,lead:"حدّد: صحيح أم خطأ (علامتان)، ثم اختر التفسير الصحيح (علامتان).",q:[
+  {k:"tf",p:4,tp:"pure",t:`«${F("O₂")} مركّب، لأن فيه ذرّتين.»`,a:false,o:["هو مخلوط، لأن فيه أكثر من ذرة.",`${F("O₂")} عنصر: ذرّتان من النوع نفسه، والمركّب يحتاج نوعين مختلفين من الذرات.`,"العبارة صحيحة، لأن كل جزيء هو مركّب."],r:1},
+  {k:"tf",p:4,tp:"ions",t:"«عندما تتحوّل الذرة إلى أيون يتغيّر عدد البروتونات في نواتها.»",a:false,o:["يتغيّر عدد النيوترونات فقط.","العبارة صحيحة، لأن شحنة الجسيم تتغيّر.","يتغيّر عدد الإلكترونات فقط؛ لو تغيّر عدد البروتونات لأصبح عنصرًا آخر."],r:2},
+  {k:"tf",p:4,tp:"atom",t:"«الذرة متعادلة كهربائيًا، رغم أن فيها جسيمات مشحونة.»",a:true,o:["لأن النيوترونات تلغي شحنة البروتونات.","لأن عدد البروتونات الموجبة يساوي عدد الإلكترونات السالبة، فتلغي الشحنات بعضها.","لأن الإلكترونات لا تحمل شحنة."],r:1},
+  {k:"tf",p:4,tp:"pure",t:"«الهواء مادة نقية، لأنه شفاف ولا نرى فيه شيئًا.»",a:false,o:["الهواء مخلوط من غازات مختلفة غير مرتبطة؛ نحكم بعدد أنواع الجسيمات لا بالعين.","الهواء عنصر واحد هو الأكسجين.","العبارة صحيحة، لأن كل مادة شفافة نقية."],r:0},
+  {k:"tf",p:4,tp:"periodic",t:"«عناصر العائلة الواحدة في الجدول الدوري تتشابه في صفاتها الكيميائية.»",a:true,o:["لأنها في السطر نفسه.","لأن لها العدد الذري نفسه.","لأن لها العدد نفسه من الإلكترونات في المدار الأخير."],r:2}
+ ]},
+ {id:"C",t:"المحطة الثالثة: أطبّق وأحسب",lv:"تطبيق",pts:35,lead:"تصنيف، إكمال بيانات ذرات وأيونات، وعدّ ذرات. اكتب في خانات الحساب أعدادًا فقط.",q:[
+  {k:"match",p:10,tp:"pure",t:"صنّف كل مادة: عنصر، مركّب أم مخلوط؟ (علامة لكل مادة)",bins:["عنصر","مركّب","مخلوط"],items:[
+    [`الذهب ${F("Au")}`,0],["ماء البحر",2],[`ثاني أكسيد الكربون ${F("CO₂")}`,1],[`الأوزون ${F("O₃")}`,0],["الهواء",2],
+    [`ملح الطعام ${F("NaCl")}`,1],["النحاس الأصفر (نحاس + زنك مصهوران معًا)",2],[`الميثان ${F("CH₄")}`,1],[`النيتروجين ${F("N₂")}`,0],["عصير البرتقال",2]]},
+  {k:"num",p:15,tp:"ions",t:"أكمل بيانات الجسيمات. (3 علامات لكل خانة)",items:[
+    [`جسيم فيه ${F("20p")} و ${F("20n")} و ${F("18e")}: رقم شحنته (اكتب الإشارة، مثل ‎+1 أو ‎−1):`,2,""],
+    [`للجسيم نفسه: العدد الكتلي ${F("A")} =`,40,""],
+    [`أيون ${F("Mg²⁺")} (العدد الذري 12، العدد الكتلي 24): عدد الإلكترونات =`,10,""],
+    [`أيون ${F("Mg²⁺")} نفسه: عدد النيوترونات =`,12,""],
+    [`أيون ${F("Cl⁻")} (العدد الذري 17، العدد الكتلي 35): عدد الإلكترونات =`,18,""]]},
+  {k:"num",p:10,tp:"formula",t:"عدّ الذرات والجزيئات. (علامتان لكل خانة)",items:[
+    [`في ${F("3CO₂")}: عدد الجزيئات =`,3,""],
+    [`في ${F("3CO₂")}: عدد ذرات الأكسجين =`,6,""],
+    [`في ${F("5NH₃")}: عدد ذرات الهيدروجين =`,15,""],
+    [`في ${F("2H₂SO₄")}: مجموع كل الذرات =`,14,""],
+    [`في جزيء السكّر ${F("C₁₂H₂₂O₁₁")}: عدد أنواع الذرات =`,3,""]]}
+ ]},
+ {id:"D",t:"المحطة الرابعة: أحلّل رسم جسيمات",lv:"تحليل",pts:15,lead:"انظر إلى الأوعية الأربعة، ثم أجب. (5 علامات لكل سؤال)",fig:"particles",q:[
+  {k:"mc",p:5,tp:"pure",t:"أيّ وعاء يمثّل مركّبًا؟",o:["وعاء (1)","وعاء (2)","وعاء (3)","وعاء (4)"],a:2},
+  {k:"mc",p:5,tp:"pure",t:"أيّ وعاء يمثّل مادة غير نقية (مخلوط)، ولماذا؟",o:["وعاء (2)، لأن الذرات فيه مرتبطة","وعاء (4)، لأن فيه أكثر من نوع واحد من الجسيمات","وعاء (3)، لأن في كل جزيء لونين","وعاء (1)، لأن الذرات فيه منفصلة"],a:1},
+  {k:"mc",p:5,tp:"pure",t:"قال طالب: «الوعاء (2) فيه مركّب، لأن الذرات فيه مرتبطة على شكل جزيئات.» ما تقييمك؟",o:["ادّعاء صحيح، لأن كل جزيء هو مركّب","ادّعاء خاطئ: الوعاء (2) مخلوط","ادّعاء خاطئ: الذرات المرتبطة في كل جزيء من النوع نفسه، فهو عنصر (جزيئات عنصر مثل O₂)","ادّعاء صحيح، لأن في الوعاء أكثر من جزيء"],a:2}
+ ]},
+ {id:"E",t:"المحطة الخامسة: أستنتج وأقيّم",lv:"تقييم واستنتاج",pts:10,lead:"فكّر خطوة بعد خطوة. (5 علامات لكل سؤال)",q:[
+  {k:"mc",p:5,tp:"bonds",t:`توزيع الإلكترونات في العنصر X هو ${F("2, 8, 1")}، وفي العنصر Y هو ${F("2, 8, 7")}. ماذا يحدث عندما يتّحدان؟`,o:["يتكوّن مركّب جزيئي، لأن العنصرين يتشاركان زوج إلكترونات","يتكوّن مركّب أيوني: X فلز يخسر إلكترونًا وY لافلز يربحه","تتكوّن سبيكة، لأن العنصرين فلزّان","لا يتفاعلان، لأنهما في السطر نفسه"],a:1},
+  {k:"mc",p:5,tp:"ions",t:`كتب طالب: «رقم شحنة جسيم فيه ${F("15p")} و ${F("18e")} هو ${F("e − p = 18 − 15 = +3")}، إذن هو أيون موجب.» ما تقييمك لحلّه؟`,o:["الحلّ صحيح","الحلّ خاطئ: يجب طرح النيوترونات، فالجسيم متعادل",`الحلّ خاطئ: رقم الشحنة = ${F("p − e = 15 − 18 = −3")}، فهو أيون سالب ${F("P³⁻")}`,"الحلّ خاطئ: رقم الشحنة +18"],a:2}
+ ]}
+];
+
+let store={};
+try{store=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){store={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sk=(c,n)=>c+" | "+n;
+const SHEET_URL="https://script.google.com/macros/s/AKfycbxSNdwKDWb36s8s2Ew82U4RDf5yU3qGr6GqTAnaCmYLdanKCc4_VKwLDXS6oQKaw6_-/exec"; // رابط تطبيق Google Apps Script (Web app URL) بعد النشر
+const TASK="chem8";
+async function remoteAttempts(c,n){if(!SHEET_URL)return 0;try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),7000);const r=await fetch(SHEET_URL+"?task="+TASK+"&cls="+encodeURIComponent(c)+"&name="+encodeURIComponent(n),{signal:ctl.signal});clearTimeout(t);const j=await r.json();return +j.attempts||0}catch(e){return 0}}
+function send(d){if(!SHEET_URL)return;try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({task:TASK},d))}).catch(()=>{})}catch(e){}}
+
+
+let cls="", student="", ans={}, attemptNo=0, finished=false;
+
+$("clsSel").innerHTML+=Object.keys(CLASSES).map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+$("clsSel").addEventListener("change",()=>{
+  const c=$("clsSel").value, L=CLASSES[c]||[];
+  $("nameSel").innerHTML='<option value="">— اختر اسمك —</option>'+L.map((n,i)=>`<option value="${i}">${esc(n)}</option>`).join("");
+  $("nameSel").disabled=!L.length;
+  $("attInfo").textContent= c&&!L.length?"قائمة أسماء هذا الصف لم تُضَف بعد. توجّه إلى معلمتك.":"";
+  $("startBtn").disabled=true;
+});
+function attInfo(){
+  const c=$("clsSel").value, v=$("nameSel").value; if(!c||v===""){$("startBtn").disabled=true;return}
+  const rec=store[sk(c,CLASSES[c][v])]||[]; const left=MAX-rec.length;
+  const done=rec.filter(r=>r.score!=null).map(r=>r.score);
+  $("attInfo").innerHTML= left>0
+    ? `المحاولات المتبقّية: <b>${left}</b> من ${MAX}`+(done.length?` · علامتك السابقة: <b>${done.join("، ")}</b>`:"")
+    : `استنفدت المحاولتين. العلامة المعتمدة: <b>${done.length?Math.max(...done):"—"}</b>`;
+  $("startBtn").disabled=left<=0;
+}
+$("nameSel").addEventListener("change",attInfo);
+
+function render(){
+  let h="";
+  SECS.forEach(s=>{
+    h+=`<div class="sec-h"><h2>${s.t}</h2><span>${s.lv} · ${s.pts} علامة</span></div><p class="lead">${s.lead}</p>`;
+    if(s.fig==="particles") h+=particles();
+    s.q.forEach((q,j)=>{
+      const id=s.id+(j+1), n=`<small>(${q.p} علامات)</small>`;
+            if(q.k==="mc") h+=`<div class="card q" id="q_${id}"><h3>${id}. ${q.t}${n}</h3><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-q="${id}" data-v="${i}">${o}</button>`).join("")}</div></div>`;
+      if(q.k==="tf") h+=`<div class="card q" id="q_${id}"><h3>${id}. ${q.t}${n}</h3><div class="tf"><button class="opt" data-q="${id}" data-f="tf" data-v="1">صحيح</button><button class="opt" data-q="${id}" data-f="tf" data-v="0">خطأ</button></div><div class="sub">التفسير الصحيح:</div><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-q="${id}" data-f="r" data-v="${i}">${o}</button>`).join("")}</div></div>`;
+      if(q.k==="match") h+=`<div class="card q" id="q_${id}"><h3>${id}. ${q.t}${n}</h3>${q.items.map((it,i)=>`<div class="pair"><div>${it[0]}</div><div class="chips">${q.bins.map((b,bi)=>`<button class="chip" data-q="${id}" data-i="${i}" data-v="${bi}">${b}</button>`).join("")}</div></div>`).join("")}</div>`;
+      if(q.k==="num") h+=`<div class="card q" id="q_${id}"><h3>${id}. ${q.t}${n}</h3>${q.items.map((it,i)=>`<div class="num"><span>${it[0]}</span><input type="text" inputmode="decimal" data-q="${id}" data-i="${i}" aria-label="${esc(it[0].replace(/<[^>]+>/g,""))}" autocomplete="off"><span>${it[2]}</span></div>`).join("")}${q.tp==="ions"?`<div class="sub">تذكّر: ${F("Z = p")} • ${F("A = p + n")} • رقم الشحنة = ${F("p − e")}</div>`:`<div class="sub">تذكّر: عدد ذرات العنصر = المعامل × الرقم الصغير</div>`}</div>`;
+    });
+  });
+  $("qs").innerHTML=h; prog();
+}
+
+function setOn(sel,btn){document.querySelectorAll(sel).forEach(b=>b.classList.toggle("on",b===btn))}
+$("qs").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b||finished)return;
+  const id=b.dataset.q; ans[id]=ans[id]||{};
+  if(b.classList.contains("opt")){
+    const f=b.dataset.f||"v"; ans[id][f]=+b.dataset.v;
+    setOn(`.opt[data-q="${id}"]${b.dataset.f?`[data-f="${f}"]`:""}`,b);
+  }else if(b.dataset.i!=null){
+    ans[id][b.dataset.i]=+b.dataset.v; setOn(`.chip[data-q="${id}"][data-i="${b.dataset.i}"]`,b);
+  }
+  $("q_"+id).classList.remove("miss"); prog();
+});
+const toNum=v=>{v=String(v).trim().replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٫,]/g,".").replace(/[−–]/g,"-").replace(/[\s\u200e\u200f]/g,"");const m=v.match(/^(\d+(?:\.\d+)?)([+-])$/);if(m)v=m[2]+m[1];return v===""?null:Number(v)};
+$("qs").addEventListener("input",e=>{
+  const t=e.target; if(!t.matches("input[data-q]")||finished)return;
+  const id=t.dataset.q; ans[id]=ans[id]||{}; ans[id][t.dataset.i]=toNum(t.value);
+  $("q_"+id).classList.remove("miss"); prog();
+});
+
+function complete(id,q){
+  const a=ans[id]||{};
+  if(q.k==="mc")return a.v!=null;
+  if(q.k==="tf")return a.tf!=null&&a.r!=null;
+  if(q.k==="match"||q.k==="num")return q.items.every((_,i)=>a[i]!=null&&!Number.isNaN(a[i]));
+}
+function all(){const L=[];SECS.forEach(s=>s.q.forEach((q,j)=>L.push([s.id+(j+1),q,s])));return L}
+function prog(){const L=all(),d=L.filter(([id,q])=>complete(id,q)).length;$("prog").textContent=`أنجزت ${d} من ${L.length} أسئلة`;$("pbar").style.width=(100*d/L.length)+"%"}
+
+function grade(id,q){
+  const a=ans[id]||{};
+  if(q.k==="mc")return a.v===q.a?q.p:0;
+  if(q.k==="tf")return (a.tf===(q.a?1:0)?q.p/2:0)+(a.r===q.r?q.p/2:0);
+  if(q.k==="match"){const per=q.p/q.items.length;return q.items.reduce((t,it,i)=>t+(a[i]===it[1]?per:0),0)}
+  if(q.k==="num"){const per=q.p/q.items.length;return q.items.reduce((t,it,i)=>t+(a[i]!=null&&Math.abs(a[i]-it[1])<=0.5?per:0),0)}
+}
+
+$("startBtn").addEventListener("click",async()=>{
+  const c=$("clsSel").value, v=$("nameSel").value; if(!c||v==="")return;
+  cls=c; student=CLASSES[c][v]; const K=sk(cls,student); store[K]=store[K]||[];
+  $("startBtn").disabled=true; const rem=await remoteAttempts(cls,student); $("startBtn").disabled=false;
+  while(store[K].length<rem)store[K].push({score:null,remote:true});
+  if(store[K].length>=MAX){save();attInfo();return}
+  store[K].push({score:null,start:new Date().toLocaleString("ar")}); attemptNo=store[K].length; save();
+  send({action:"start",cls,name:student,attempt:attemptNo});
+  ans={}; finished=false; render(); $("subBtn").parentElement.classList.remove("hide");
+  $("who").textContent=`${student} · ${cls} · المحاولة ${attemptNo} من ${MAX}`;
+  $("startCard").classList.add("hide"); $("result").classList.add("hide"); $("sheet").classList.remove("hide");
+  window.scrollTo({top:0});
+});
+
+let warned=false;
+$("subBtn").addEventListener("click",()=>{
+  const miss=all().filter(([id,q])=>!complete(id,q));
+  document.querySelectorAll(".q").forEach(c=>c.classList.remove("miss"));
+  if(miss.length&&!warned){miss.forEach(([id])=>$("q_"+id).classList.add("miss"));warned=true;
+    $("subNote").textContent=`لم تُكمل ${miss.length} أسئلة (مُعلَّمة باللون الأحمر). اضغط «إنهاء وتسليم» مرة أخرى إذا أردت التسليم كما هو.`;
+    $("q_"+miss[0][0]).scrollIntoView({behavior:"smooth",block:"center"});return}
+  warned=false; $("subNote").textContent=""; finish();
+});
+
+function level(s){
+  if(s>=90)return["ممتاز","عمل رائع! تفهم المادة فهمًا عميقًا وتستطيع تطبيقها وتفسيرها."];
+  if(s>=80)return["جيد جدًا","فهمك جيد جدًا. راجع البنود القليلة أدناه لتصل إلى الامتياز."];
+  if(s>=65)return["جيد","أساسك جيد، لكن ما زالت هناك مواضيع تحتاج إلى تثبيت قبل الامتحان."];
+  if(s>=55)return["مقبول","تعرف جزءًا من المادة. خصّص وقتًا لمراجعة المواضيع أدناه من الملخّص."];
+  return["يحتاج إلى مراجعة","لا بأس، هذه فرصة للتعلّم. اقرأ الملخّص من جديد، خاصة البنود أدناه، واطلب المساعدة من معلمتك."];
+}
+
+function finish(){
+  finished=true;
+  let total=0; const bySec={}, byTop={};
+  all().forEach(([id,q,s])=>{const g=grade(id,q);total+=g;bySec[s.id]=(bySec[s.id]||0)+g;
+    byTop[q.tp]=byTop[q.tp]||[0,0];byTop[q.tp][0]+=g;byTop[q.tp][1]+=q.p});
+  total=Math.round(total);
+  const K=sk(cls,student), rec=store[K][attemptNo-1]; rec.score=total; rec.end=new Date().toLocaleString("ar"); save();
+  const best=Math.max(...store[K].filter(r=>r.score!=null).map(r=>r.score));
+  const [lv,msg]=level(total);
+  $("resTop").innerHTML=`<div class="nm">${esc(student)} · ${esc(cls)} · المحاولة ${attemptNo} من ${MAX}</div><div class="score">${total}<small> / 100</small></div><div class="lvl">${lv}</div><p>${msg}</p>${attemptNo>1?`<p>العلامة المعتمدة (الأعلى من المحاولتين): <b>${best}</b></p>`:""}`;
+  $("parts").innerHTML=SECS.map(s=>{const g=Math.round(bySec[s.id]*2)/2;return `<div class="prow"><span>${s.lv}</span><div class="t"><i style="width:${100*g/s.pts}%"></i></div><b>${g} / ${s.pts}</b></div>`}).join("");
+  const weak=Object.entries(byTop).map(([k,[g,p]])=>[k,g/p]).filter(([,r])=>r<0.75).sort((a,b)=>a[1]-b[1]);
+  $("adv").innerHTML=weak.length?weak.map(([k,r])=>`<li><b>${r<0.5?"راجع جيّدًا":"راجع"}:</b> ${TOPICS[k]}</li>`).join("")+`<li>في أسئلة الذرات والأيونات اكتب المعطيات أولًا ثم استعمل القوانين: ${F("Z = p")}، ${F("A = p + n")}، رقم الشحنة = ${F("p − e")}، وافحص جوابك في النهاية. وراجع «أخطاء شائعة: تجنّبها!» في الملخّصين.</li>`
+    :`<li>أتقنت جميع المواضيع. للتحضير للامتحان حلّ «التدريب الختامي» في الملخّصين، وتدرّب على شرح إجاباتك بكلماتك مستعملًا كلمة «لأنّ».</li>`;
+  send({action:"finish",cls,name:student,attempt:attemptNo,score:total,review:weak.map(([k])=>TOPICS[k].split(" – ")[0]).join("؛ ")||"لا يوجد"});
+  const left=MAX-store[K].length;
+  $("againBtn").classList.toggle("hide",left<=0);
+  $("keyBtn").classList.toggle("hide",left>0);
+  $("copyNote").textContent= left>0?"انسخ النتيجة والصقها في تسليم المهمة في Classroom، أو التقط صورة لبطاقة التقييم. تبقّت لك محاولة واحدة – راجع المواضيع أعلاه قبل أن تبدأها.":"انسخ النتيجة والصقها في تسليم المهمة في Classroom، أو التقط صورة لبطاقة التقييم.";
+  $("sheet").classList.add("hide"); $("result").classList.remove("hide"); window.scrollTo({top:0});
+  $("copyBtn").onclick=()=>{const t=`ورقة عمل الكيمياء – الصف الثامن\nالطالب: ${student}\nالصف: ${cls}\nالمحاولة: ${attemptNo} من ${MAX}\nالعلامة: ${total}/100 (${lv})\n${SECS.map(s=>`${s.lv}: ${Math.round(bySec[s.id]*2)/2}/${s.pts}`).join("\n")}\nالتاريخ: ${rec.end}`;
+    navigator.clipboard.writeText(t).then(()=>$("copyNote").textContent="نُسخت النتيجة ✓ الصقها الآن في تسليم المهمة.").catch(()=>$("copyNote").textContent="لم يتم النسخ تلقائيًا – التقط صورة لبطاقة التقييم وأرسلها.")};
+}
+
+$("againBtn").addEventListener("click",()=>{$("result").classList.add("hide");$("startCard").classList.remove("hide");attInfo();window.scrollTo({top:0})});
+
+$("keyBtn").addEventListener("click",()=>{
+  $("keyBtn").classList.add("hide");
+  all().forEach(([id,q])=>{
+    const c=$("q_"+id), a=ans[id]||{};
+    c.classList.add(grade(id,q)===q.p?"right":"wrong");
+    if(q.k==="mc") c.querySelectorAll(".opt").forEach(o=>{const v=+o.dataset.v;if(v===q.a)o.classList.add("good");else if(v===a.v)o.classList.add("badc")});
+    if(q.k==="tf") c.querySelectorAll(".opt").forEach(o=>{const v=+o.dataset.v,f=o.dataset.f,ok=f==="tf"?(q.a?1:0):q.r;if(v===ok)o.classList.add("good");else if(v===a[f])o.classList.add("badc")});
+    if(q.k==="match") c.querySelectorAll(".chip").forEach(o=>{o.classList.remove("on");const i=+o.dataset.i,v=+o.dataset.v;if(v===q.items[i][1])o.classList.add("on");else if(a[i]===v)o.classList.add("badc")});
+    if(q.k==="num") c.querySelectorAll("input").forEach(o=>{const it=q.items[+o.dataset.i];o.readOnly=true;const ok=a[+o.dataset.i]!=null&&Math.abs(a[+o.dataset.i]-it[1])<=0.5;o.classList.add(ok?"good":"badc");if(!ok)o.insertAdjacentHTML("afterend",`<span class="sub">الصحيح: ${(it[1]>0&&q.tp==="ions"&&o.dataset.i==="0"?"+":"")+it[1]}</span>`)});
+  });
+  $("result").classList.add("hide"); $("sheet").classList.remove("hide"); $("subBtn").parentElement.classList.add("hide");
+  window.scrollTo({top:0});
+});
+
+$("tBtn").addEventListener("click",()=>$("tPanel").classList.toggle("hide"));
+function tRender(){
+  const rows=[];Object.entries(CLASSES).forEach(([c,L])=>L.forEach(n=>{const r=store[sk(c,n)]||[];const sc=r.map(x=>x.score==null?"لم يُنهِ":x.score);const nums=r.map(x=>x.score).filter(x=>x!=null);rows.push([c,n,sc[0]??"—",sc[1]??"—",nums.length?Math.max(...nums):"—",r.length])}));
+  $("tRows").innerHTML=rows.map(([c,n,a,b,m,k],i)=>`<tr><td>${esc(c)}</td><td>${esc(n)}</td><td class="n">${a}</td><td class="n">${b}</td><td class="n"><b>${m}</b></td><td>${k?`<button class="mini" data-r="${i}">تصفير</button>`:""}</td></tr>`).join("");
+  $("tRows").dataset.keys=JSON.stringify(rows.map(r=>sk(r[0],r[1])));
+  $("tCopy").onclick=()=>navigator.clipboard.writeText("الصف\tالطالب\tمحاولة 1\tمحاولة 2\tالمعتمدة\n"+rows.map(r=>r.slice(0,5).join("\t")).join("\n")).then(()=>$("tNote").textContent="نُسخ الجدول ✓ (يُلصق في Excel)").catch(()=>$("tNote").textContent="تعذّر النسخ");
+}
+$("pinBtn").addEventListener("click",()=>{if($("pin").value===PIN){$("tLogin").classList.add("hide");$("tBody").classList.remove("hide");tRender()}else $("pinMsg").textContent="الرمز غير صحيح"});
+$("tRows").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;
+  if(b.dataset.sure){delete store[JSON.parse($("tRows").dataset.keys)[b.dataset.r]];save();tRender();attInfo()}else{b.dataset.sure=1;b.textContent="تأكيد التصفير؟"}});
+}
+</script>
+</body>
+</html>
