@@ -183,8 +183,8 @@ table.dt{width:100%;border-collapse:collapse;font-size:15px}table.dt th,table.dt
 {
 const F=x=>`<bdi class="f">${x}</bdi>`;
 const CLASSES={
- "الثامن ج":["سارة سعيد طه","رسل عمر محمد","بشار ريان نصار","راما مهران نصار","مراد أحمد سليمان","آلاء أحمد عاصلة","آلاء نسيم عاصلة","أمجد عروة عاصلة","أروى حسام عاصلة","بيلسان محمد عاصلة","جنات عبد الله عاصلة","حلا جبريل عاصلة","ليان نعيم عاصلة","مهدي مهند عاصلة","محمد علاء علاء عاصلة","مصطفى باسل عاصلة","مصطفى رفعت عاصلة","نورسان عرسان عاصلة","عثمان صالح عاصلة","فرات رامي عاصلة","رؤى سرحان عاصلة","تيا علاء عاصلة","تيماء معين عاصلة","حسن يزيد عاصلة","آدم علي علي","ريماس مصطفى عرابي","تولين باسل شحادة"],
- "الثامن د":["ليان بلال غزال","كنان أيمن داوود","عمر أسامة دراوشة","جوري أمير حلو","يزن محمد ياسين","ياسر مصطفى مصطفى","حمزة عقيد نصار","يوسف عادل نصار","سيرين عماد نصار","خالد عبد الله صح","إبراهيم عيناد عاصلة","بيان عاطف عاصلة","وئام عماد عاصلة","كامل غالب عاصلة","لمار محمود عاصلة","محمد سامح عاصلة","معتز جلال عاصلة","صالح علي عاصلة","صبا منيب عاصلة","علي سليم عاصلة","علي عروة عاصلة","كنان محمود عاصلة","راما محمد عاصلة","رتيل باسل عاصلة","شام حسام عاصلة","تالين معاوية عاصلة","تمام عثمان عاصلة","سما مهند علي"]
+ "الثامن ج":["تجربة المعلمة","سارة سعيد طه","رسل عمر محمد","بشار ريان نصار","راما مهران نصار","مراد أحمد سليمان","آلاء أحمد عاصلة","آلاء نسيم عاصلة","أمجد عروة عاصلة","أروى حسام عاصلة","بيلسان محمد عاصلة","جنات عبد الله عاصلة","حلا جبريل عاصلة","ليان نعيم عاصلة","مهدي مهند عاصلة","محمد علاء علاء عاصلة","مصطفى باسل عاصلة","مصطفى رفعت عاصلة","نورسان عرسان عاصلة","عثمان صالح عاصلة","فرات رامي عاصلة","رؤى سرحان عاصلة","تيا علاء عاصلة","تيماء معين عاصلة","حسن يزيد عاصلة","آدم علي علي","ريماس مصطفى عرابي","تولين باسل شحادة"],
+ "الثامن د":["تجربة المعلمة","ليان بلال غزال","كنان أيمن داوود","عمر أسامة دراوشة","جوري أمير حلو","يزن محمد ياسين","ياسر مصطفى مصطفى","حمزة عقيد نصار","يوسف عادل نصار","سيرين عماد نصار","خالد عبد الله صح","إبراهيم عيناد عاصلة","بيان عاطف عاصلة","وئام عماد عاصلة","كامل غالب عاصلة","لمار محمود عاصلة","محمد سامح عاصلة","معتز جلال عاصلة","صالح علي عاصلة","صبا منيب عاصلة","علي سليم عاصلة","علي عروة عاصلة","كنان محمود عاصلة","راما محمد عاصلة","رتيل باسل عاصلة","شام حسام عاصلة","تالين معاوية عاصلة","تمام عثمان عاصلة","سما مهند علي"]
 };
 const PIN="2026", KEY="chem8_bukhari_attempts", MAX=2;
 const S1="ملخّص تصنيف المواد ومبنى الذرة", S2="ملخّص الجدول الدوري والروابط";
@@ -256,6 +256,7 @@ const SECS=[
  ]}
 ];
 
+const TEST="تجربة المعلمة";
 let store={};
 try{store=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){store={}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
@@ -280,6 +281,7 @@ $("clsSel").addEventListener("change",()=>{
 });
 function attInfo(){
   const c=$("clsSel").value, v=$("nameSel").value; if(!c||v===""){$("startBtn").disabled=true;return}
+  if(CLASSES[c][v]===TEST){$("attInfo").innerHTML="اسم تجريبي للمعلمة: <b>محاولات غير محدودة</b>، والنتيجة تُسجَّل في سطر «تجربة المعلمة» في ملف العلامات.";$("startBtn").disabled=false;return}
   const rec=store[sk(c,CLASSES[c][v])]||[]; const left=MAX-rec.length;
   const done=rec.filter(r=>r.score!=null).map(r=>r.score);
   $("attInfo").innerHTML= left>0
@@ -344,13 +346,14 @@ function grade(id,q){
 $("startBtn").addEventListener("click",async()=>{
   const c=$("clsSel").value, v=$("nameSel").value; if(!c||v==="")return;
   cls=c; student=CLASSES[c][v]; const K=sk(cls,student); store[K]=store[K]||[];
-  $("startBtn").disabled=true; const rem=await remoteAttempts(cls,student); $("startBtn").disabled=false;
+  const isT=student===TEST;
+  $("startBtn").disabled=true; const rem=isT?0:await remoteAttempts(cls,student); $("startBtn").disabled=false;
   while(store[K].length<rem)store[K].push({score:null,remote:true});
-  if(store[K].length>=MAX){save();attInfo();return}
+  if(!isT&&store[K].length>=MAX){save();attInfo();return}
   store[K].push({score:null,start:new Date().toLocaleString("ar")}); attemptNo=store[K].length; save();
-  send({action:"start",cls,name:student,attempt:attemptNo});
+  send({action:"start",cls,name:student,attempt:isT?1:attemptNo});
   ans={}; finished=false; render(); $("subBtn").parentElement.classList.remove("hide");
-  $("who").textContent=`${student} · ${cls} · المحاولة ${attemptNo} من ${MAX}`;
+  $("who").textContent=`${student} · ${cls} · ${student===TEST?"محاولة تجريبية "+attemptNo:"المحاولة "+attemptNo+" من "+MAX}`;
   $("startCard").classList.add("hide"); $("result").classList.add("hide"); $("sheet").classList.remove("hide");
   window.scrollTo({top:0});
 });
@@ -382,15 +385,15 @@ function finish(){
   const K=sk(cls,student), rec=store[K][attemptNo-1]; rec.score=total; rec.end=new Date().toLocaleString("ar"); save();
   const best=Math.max(...store[K].filter(r=>r.score!=null).map(r=>r.score));
   const [lv,msg]=level(total);
-  $("resTop").innerHTML=`<div class="nm">${esc(student)} · ${esc(cls)} · المحاولة ${attemptNo} من ${MAX}</div><div class="score">${total}<small> / 100</small></div><div class="lvl">${lv}</div><p>${msg}</p>${attemptNo>1?`<p>العلامة المعتمدة (الأعلى من المحاولتين): <b>${best}</b></p>`:""}`;
+  $("resTop").innerHTML=`<div class="nm">${esc(student)} · ${esc(cls)} · ${student===TEST?"محاولة تجريبية "+attemptNo:"المحاولة "+attemptNo+" من "+MAX}</div><div class="score">${total}<small> / 100</small></div><div class="lvl">${lv}</div><p>${msg}</p>${attemptNo>1?`<p>العلامة المعتمدة (الأعلى من المحاولتين): <b>${best}</b></p>`:""}`;
   $("parts").innerHTML=SECS.map(s=>{const g=Math.round(bySec[s.id]*2)/2;return `<div class="prow"><span>${s.lv}</span><div class="t"><i style="width:${100*g/s.pts}%"></i></div><b>${g} / ${s.pts}</b></div>`}).join("");
   const weak=Object.entries(byTop).map(([k,[g,p]])=>[k,g/p]).filter(([,r])=>r<0.75).sort((a,b)=>a[1]-b[1]);
   $("adv").innerHTML=weak.length?weak.map(([k,r])=>`<li><b>${r<0.5?"راجع جيّدًا":"راجع"}:</b> ${TOPICS[k]}</li>`).join("")+`<li>في أسئلة الذرات والأيونات اكتب المعطيات أولًا ثم استعمل القوانين: ${F("Z = p")}، ${F("A = p + n")}، رقم الشحنة = ${F("p − e")}، وافحص جوابك في النهاية. وراجع «أخطاء شائعة: تجنّبها!» في الملخّصين.</li>`
     :`<li>أتقنت جميع المواضيع. للتحضير للامتحان حلّ «التدريب الختامي» في الملخّصين، وتدرّب على شرح إجاباتك بكلماتك مستعملًا كلمة «لأنّ».</li>`;
-  send({action:"finish",cls,name:student,attempt:attemptNo,score:total,review:weak.map(([k])=>TOPICS[k].split(" – ")[0]).join("؛ ")||"لا يوجد"});
-  const left=MAX-store[K].length;
+  send({action:"finish",cls,name:student,attempt:student===TEST?1:attemptNo,score:total,review:weak.map(([k])=>TOPICS[k].split(" – ")[0]).join("؛ ")||"لا يوجد"});
+  const left=student===TEST?1:MAX-store[K].length;
   $("againBtn").classList.toggle("hide",left<=0);
-  $("keyBtn").classList.toggle("hide",left>0);
+  $("keyBtn").classList.toggle("hide",left>0&&student!==TEST);
   $("copyNote").textContent= left>0?"انسخ النتيجة والصقها في تسليم المهمة في Classroom، أو التقط صورة لبطاقة التقييم. تبقّت لك محاولة واحدة – راجع المواضيع أعلاه قبل أن تبدأها.":"انسخ النتيجة والصقها في تسليم المهمة في Classroom، أو التقط صورة لبطاقة التقييم.";
   $("sheet").classList.add("hide"); $("result").classList.remove("hide"); window.scrollTo({top:0});
   $("copyBtn").onclick=()=>{const t=`ورقة عمل الكيمياء – الصف الثامن\nالطالب: ${student}\nالصف: ${cls}\nالمحاولة: ${attemptNo} من ${MAX}\nالعلامة: ${total}/100 (${lv})\n${SECS.map(s=>`${s.lv}: ${Math.round(bySec[s.id]*2)/2}/${s.pts}`).join("\n")}\nالتاريخ: ${rec.end}`;
