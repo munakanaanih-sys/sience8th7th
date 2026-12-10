@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ورقة عمل: حالات المادة والهواء</title>
-<meta name="claude:search" content="ورقة عمل تفاعلية للصف السابع في العلوم والتكنولوجيا عن حالات المادة وعمليات الانتقال بينها ودرجات الانصهار والغليان ومكوّنات الهواء. يختار الطالب صفّه واسمه ويجيب عن أسئلة اختيار، صح وخطأ، توصيل، حساب وتحليل رسم للجسيمات، ثم يحصل على بطاقة تقييم من 100 مع نصائح للمراجعة. مسموح بمحاولتين لكل طالب.">
+<meta name="claude:search" content="ورقة عمل تفاعلية للصف السابع في العلوم والتكنولوجيا عن حالات المادة وعمليات الانتقال بينها ودرجات الانصهار والغليان ومكوّنات الهواء. يختار الطالب صفّه واسمه ويجيب عن أسئلة اختيار، صح وخطأ، توصيل، حساب وتحليل رسم للجسيمات، ثم يحصل على بطاقة تقييم من 100 مع نصائح للمراجعة. مسموح بثلاث محاولات لكل طالب.">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: دافئ وواضح لطلاب الصف الثامن، مثل كرّاسة ميدانية لعالِم أحياء
@@ -44,7 +44,7 @@ button{cursor:pointer}
       <div>
         <div class="school">مدرسة البخاري الشاملة – عرابة · العلوم والتكنولوجيا · الصف السابع</div>
         <h1>حالات المادة ومكوّنات الهواء</h1>
-        <p>ورقة عمل تفاعلية · العلامة من 100 · محاولتان فقط لكل طالب</p>
+        <p>ورقة عمل تفاعلية · العلامة من 100 · 3 محاولات لكل طالب</p>
       </div>
     </div>
   </div>
@@ -78,7 +78,7 @@ select{min-height:48px;padding:8px 12px;border-radius:10px;border:1.5px solid va
       <button class="btn" id="startBtn" disabled>ابدأ الحل</button>
     </div>
     <div class="att" id="attInfo"></div>
-    <p class="note">تُحسب المحاولة لحظة الضغط على «ابدأ الحل». عندك محاولتان فقط، والعلامة المعتمدة هي الأعلى بينهما. اقرأ كل سؤال جيّدًا قبل أن تجيب.</p>
+    <p class="note">تُحسب المحاولة لحظة الضغط على «ابدأ الحل». عندك 3 محاولات، والعلامة المعتمدة هي الأعلى بينها. اقرأ كل سؤال جيّدًا قبل أن تجيب.</p>
   </section>
 
 <style>
@@ -153,7 +153,7 @@ table.dt{width:100%;border-collapse:collapse;font-size:15px}table.dt th,table.dt
     <div class="card"><h3 style="margin-top:0">ماذا عليّ أن أراجع؟</h3><ul class="adv" id="adv"></ul></div>
     <div class="card"><div class="row">
       <button class="btn" id="copyBtn">نسخ النتيجة لإرسالها للمعلمة</button>
-      <button class="btn sec" id="againBtn">المحاولة الثانية</button>
+      <button class="btn sec" id="againBtn">محاولة جديدة</button>
       <button class="btn sec hide" id="keyBtn">عرض الإجابات الصحيحة</button>
     </div><p class="note" id="copyNote">انسخ النتيجة والصقها في تسليم المهمة في Classroom، أو التقط صورة لبطاقة التقييم.</p></div>
   </section>
@@ -172,7 +172,7 @@ table.dt{width:100%;border-collapse:collapse;font-size:15px}table.dt th,table.dt
     <h3 style="margin-top:0">لوحة المعلمة – نتائج هذا الجهاز</h3>
     <div class="row" id="tLogin"><input id="pin" type="password" inputmode="numeric" placeholder="الرمز" aria-label="رمز المعلمة"><button class="btn" id="pinBtn">دخول</button><span id="pinMsg" class="note"></span></div>
     <div id="tBody" class="hide">
-      <div class="scroll"><table class="stack"><thead><tr><th>الصف</th><th>الطالب</th><th>المحاولة 1</th><th>المحاولة 2</th><th>المعتمدة</th><th></th></tr></thead><tbody id="tRows"></tbody></table></div>
+      <div class="scroll"><table class="stack"><thead><tr><th>الصف</th><th>الطالب</th><th>المحاولة 1</th><th>المحاولة 2</th><th>المحاولة 3</th><th>المعتمدة</th><th></th></tr></thead><tbody id="tRows"></tbody></table></div>
       <div class="row" style="margin-top:12px"><button class="btn sec" id="tCopy">نسخ كل النتائج</button><span class="note" id="tNote"></span></div>
     </div>
   </section>
@@ -184,7 +184,7 @@ const CLASSES={
  "السابع هـ":["تجربة المعلمة","رؤى ظاهر ظاهر", "تيم ايبان دراوشه", "علي رشدي خطيب", "احمد عقيد نصار", "بيلسان احمد نصار", "مصطفى محمد نصار", "امير محمد صوالحة", "يافا علي صح", "احمد محمد عاصلة", "الين مصطفى عاصلة", "باسل مروان عاصلة", "جويرية امين عاصلة", "جوليا شادي عاصلة", "جنى سامح عاصلة", "كرم محمود عاصلة", "ليا اكرم عاصلة", "ميرال عبد الكريم عاصلة", "مرعب علا عاصلة", "نوال عبدالله عاصلة", "نمر عدوان عاصله", "سلمى عمار عاصلة", "عدنان وهيب عاصلة", "عمر احمد عاصلة", "ريماس عبد الله عاصلة", "رسيل بلال عاصلة", "ساره شادي عاصلة", "نايا مدين عاصلة ظاهر", "ديما فراس علي", "يارا وائل علي", "احمد محمود عرابي"],
  "السابع د":["تجربة المعلمة","جود علي جعيدة","هبة الله محمود داوود","عبد الرحمن حسام داوود","موسى شادي زبيدة","جود حمدالله حلو","يافا زاهر نصار","نور زاهر نصار","تالا عبد الحكيم نصار","إبراهيم هلال صح","خليل عبد السلام صح","إيال وجيه عاصلة","آلاء وائل عاصلة","إيلين زهير عاصلة","أنس أمير عاصلة","جواد عثمان عاصلة","جولان بشير عاصلة","غزل فرحان عاصلة","حنين حمزة عاصلة","لين نجيب عاصلة","محمد آدم عاصلة","محمد وسام عاصلة","محمد صالح عرابي","محمد علي عاصلة","ميرال عمار عاصلة","ناصر ربيع عاصلة","نور الهدى حسن عاصلة","نور الدين نضال عاصلة","رؤى جمال عاصلة","عثمان محمود علي","رهف نزار عفوني"]
 };
-const PIN="2026", KEY="matter7_bukhari_attempts", MAX=2;
+const PIN="2026", KEY="matter7_bukhari_attempts", MAX=3;
 
 const TOPICS={
  props:"صفات حالات المادة: الشكل والحجم والكتلة – الجزء 1 بند 1.2، والجزء 2 بند 2.5",
@@ -284,7 +284,7 @@ function attInfo(){
   const done=rec.filter(r=>r.score!=null).map(r=>r.score);
   $("attInfo").innerHTML= left>0
     ? `المحاولات المتبقّية: <b>${left}</b> من ${MAX}`+(done.length?` · علامتك السابقة: <b>${done.join("، ")}</b>`:"")
-    : `استنفدت المحاولتين. العلامة المعتمدة: <b>${done.length?Math.max(...done):"—"}</b>`;
+    : `استنفدت المحاولات الثلاث. العلامة المعتمدة: <b>${done.length?Math.max(...done):"—"}</b>`;
   $("startBtn").disabled=left<=0;
 }
 $("nameSel").addEventListener("change",attInfo);
@@ -384,7 +384,7 @@ function finish(){
   const K=sk(cls,student), rec=store[K][attemptNo-1]; rec.score=total; rec.end=new Date().toLocaleString("ar"); save();
   const best=Math.max(...store[K].filter(r=>r.score!=null).map(r=>r.score));
   const [lv,msg]=level(total);
-  $("resTop").innerHTML=`<div class="nm">${esc(student)} · ${esc(cls)} · ${student===TEST?"محاولة تجريبية "+attemptNo:"المحاولة "+attemptNo+" من "+MAX}</div><div class="score">${total}<small> / 100</small></div><div class="lvl">${lv}</div><p>${msg}</p>${attemptNo>1?`<p>العلامة المعتمدة (الأعلى من المحاولتين): <b>${best}</b></p>`:""}`;
+  $("resTop").innerHTML=`<div class="nm">${esc(student)} · ${esc(cls)} · ${student===TEST?"محاولة تجريبية "+attemptNo:"المحاولة "+attemptNo+" من "+MAX}</div><div class="score">${total}<small> / 100</small></div><div class="lvl">${lv}</div><p>${msg}</p>${attemptNo>1?`<p>العلامة المعتمدة (الأعلى بين محاولاتك): <b>${best}</b></p>`:""}`;
   $("parts").innerHTML=SECS.map(s=>{const g=Math.round(bySec[s.id]*2)/2;return `<div class="prow"><span>${s.lv}</span><div class="t"><i style="width:${100*g/s.pts}%"></i></div><b>${g} / ${s.pts}</b></div>`}).join("");
   const weak=Object.entries(byTop).map(([k,[g,p]])=>[k,g/p]).filter(([,r])=>r<0.75).sort((a,b)=>a[1]-b[1]);
   $("adv").innerHTML=weak.length?weak.map(([k,r])=>`<li><b>${r<0.5?"راجع جيّدًا":"راجع"}:</b> ${TOPICS[k]}</li>`).join("")+`<li>لتحديد حالة مادة: اكتب درجتي الانصهار والغليان، ثم قارن (أقلّ من الانصهار = صلب، بينهما = سائل، أعلى من الغليان = غاز)، وانتبه للأعداد السالبة. وراجع جدول «أخطاء شائعة» في الملخّص.</li>`
@@ -393,7 +393,7 @@ function finish(){
   const left=student===TEST?1:MAX-store[K].length;
   $("againBtn").classList.toggle("hide",left<=0);
   $("keyBtn").classList.toggle("hide",left>0&&student!==TEST);
-  $("copyNote").textContent= left>0?"انسخ النتيجة والصقها في تسليم المهمة في Classroom، أو التقط صورة لبطاقة التقييم. تبقّت لك محاولة واحدة – راجع المواضيع أعلاه قبل أن تبدأها.":"انسخ النتيجة والصقها في تسليم المهمة في Classroom، أو التقط صورة لبطاقة التقييم.";
+  $("copyNote").textContent= left>0?"انسخ النتيجة والصقها في تسليم المهمة في Classroom، أو التقط صورة لبطاقة التقييم. "+(left===1?"تبقّت لك محاولة واحدة":"تبقّت لك محاولتان")+" – راجع المواضيع أعلاه قبل أن تبدأ.":"انسخ النتيجة والصقها في تسليم المهمة في Classroom، أو التقط صورة لبطاقة التقييم.";
   $("sheet").classList.add("hide"); $("result").classList.remove("hide"); window.scrollTo({top:0});
   $("copyBtn").onclick=()=>{const t=`ورقة عمل حالات المادة ومكوّنات الهواء – الصف السابع\nالطالب: ${student}\nالصف: ${cls}\nالمحاولة: ${attemptNo} من ${MAX}\nالعلامة: ${total}/100 (${lv})\n${SECS.map(s=>`${s.lv}: ${Math.round(bySec[s.id]*2)/2}/${s.pts}`).join("\n")}\nالتاريخ: ${rec.end}`;
     navigator.clipboard.writeText(t).then(()=>$("copyNote").textContent="نُسخت النتيجة ✓ الصقها الآن في تسليم المهمة.").catch(()=>$("copyNote").textContent="لم يتم النسخ تلقائيًا – التقط صورة لبطاقة التقييم وأرسلها.")};
@@ -417,10 +417,10 @@ $("keyBtn").addEventListener("click",()=>{
 
 $("tBtn").addEventListener("click",()=>$("tPanel").classList.toggle("hide"));
 function tRender(){
-  const rows=[];Object.entries(CLASSES).forEach(([c,L])=>L.forEach(n=>{const r=store[sk(c,n)]||[];const sc=r.map(x=>x.score==null?"لم يُنهِ":x.score);const nums=r.map(x=>x.score).filter(x=>x!=null);rows.push([c,n,sc[0]??"—",sc[1]??"—",nums.length?Math.max(...nums):"—",r.length])}));
-  $("tRows").innerHTML=rows.map(([c,n,a,b,m,k],i)=>`<tr><td>${esc(c)}</td><td>${esc(n)}</td><td class="n">${a}</td><td class="n">${b}</td><td class="n"><b>${m}</b></td><td>${k?`<button class="mini" data-r="${i}">تصفير</button>`:""}</td></tr>`).join("");
+  const rows=[];Object.entries(CLASSES).forEach(([c,L])=>L.forEach(n=>{const r=store[sk(c,n)]||[];const sc=r.map(x=>x.score==null?"لم يُنهِ":x.score);const nums=r.map(x=>x.score).filter(x=>x!=null);rows.push([c,n,sc[0]??"—",sc[1]??"—",sc[2]??"—",nums.length?Math.max(...nums):"—",r.length])}));
+  $("tRows").innerHTML=rows.map(([c,n,a,b,b3,m,k],i)=>`<tr><td>${esc(c)}</td><td>${esc(n)}</td><td class="n">${a}</td><td class="n">${b}</td><td class="n">${b3}</td><td class="n"><b>${m}</b></td><td>${k?`<button class="mini" data-r="${i}">تصفير</button>`:""}</td></tr>`).join("");
   $("tRows").dataset.keys=JSON.stringify(rows.map(r=>sk(r[0],r[1])));
-  $("tCopy").onclick=()=>navigator.clipboard.writeText("الصف\tالطالب\tمحاولة 1\tمحاولة 2\tالمعتمدة\n"+rows.map(r=>r.slice(0,5).join("\t")).join("\n")).then(()=>$("tNote").textContent="نُسخ الجدول ✓ (يُلصق في Excel)").catch(()=>$("tNote").textContent="تعذّر النسخ");
+  $("tCopy").onclick=()=>navigator.clipboard.writeText("الصف\tالطالب\tمحاولة 1\tمحاولة 2\tمحاولة 3\tالمعتمدة\n"+rows.map(r=>r.slice(0,6).join("\t")).join("\n")).then(()=>$("tNote").textContent="نُسخ الجدول ✓ (يُلصق في Excel)").catch(()=>$("tNote").textContent="تعذّر النسخ");
 }
 $("pinBtn").addEventListener("click",()=>{if($("pin").value===PIN){$("tLogin").classList.add("hide");$("tBody").classList.remove("hide");tRender()}else $("pinMsg").textContent="الرمز غير صحيح"});
 $("tRows").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;
